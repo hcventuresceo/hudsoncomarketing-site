@@ -20,7 +20,7 @@ export function BrandBuilder() {
   const name = displayName(kit);
 
   return (
-    <section className="section section-elev" id="builder">
+    <section className="section section-ink" id="brand-builder">
       <div className="container">
         <p className="kicker">Brand Builder</p>
         <h2 className="section-title" style={{ margin: '10px 0 12px' }}>

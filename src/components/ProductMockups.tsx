@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { ProductId } from '../data/catalog';
 import { BrandMark } from './BrandMark';
 
@@ -152,21 +153,36 @@ export function ProductMock({
   }
 }
 
+function PhotoPreview({
+  image,
+  children,
+}: {
+  image: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="photo-preview">
+      <img src={image} alt="" />
+      <div className="photo-preview-stage">{children}</div>
+    </div>
+  );
+}
+
 export function LivePreviewSet({ name, logoUrl, color, industry }: MockProps) {
   return (
     <div className="preview-grid">
-      <div className="preview-tile">
+      <PhotoPreview image="/images/prod-review-stands.jpg">
         <ReviewStandMock name={name} logoUrl={logoUrl} color={color} />
-      </div>
-      <div className="preview-tile">
+      </PhotoPreview>
+      <PhotoPreview image="/images/prod-business-cards.jpg">
         <BusinessCardMock name={name} logoUrl={logoUrl} color={color} industry={industry} />
-      </div>
-      <div className="preview-tile">
+      </PhotoPreview>
+      <PhotoPreview image="/images/prod-yard-signs.jpg">
         <YardSignMock name={name} logoUrl={logoUrl} color={color} />
-      </div>
-      <div className="preview-tile">
+      </PhotoPreview>
+      <PhotoPreview image="/images/prod-truck-decals.jpg">
         <TruckDecalMock name={name} logoUrl={logoUrl} color={color} />
-      </div>
+      </PhotoPreview>
     </div>
   );
 }

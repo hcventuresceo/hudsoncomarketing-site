@@ -109,17 +109,18 @@ export interface BrandProduct {
   name: string;
   priceFrom: number;
   blurb: string;
+  image: string;
 }
 
 export const PRODUCTS: BrandProduct[] = [
-  { id: 'business-cards', name: 'Business Cards', priceFrom: 49, blurb: 'Clean, print-ready cards for every handshake.' },
-  { id: 'nfc-tap-cards', name: 'NFC Tap Cards', priceFrom: 59, blurb: 'Tap to share your review link or contact card.' },
-  { id: 'review-stands', name: 'Review Stands', priceFrom: 59, blurb: 'Counter stands that make leaving a review easy.' },
-  { id: 'yard-signs', name: 'Yard Signs', priceFrom: 79, blurb: 'Job-site signs that put your name on the street.' },
-  { id: 'truck-decals', name: 'Truck Decals', priceFrom: 149, blurb: 'Vehicle branding that works while you drive.' },
-  { id: 'review-cards', name: 'Review Cards', priceFrom: 29, blurb: 'Leave-behind cards with a clear review prompt.' },
-  { id: 'proposal-folders', name: 'Proposal Folders', priceFrom: 69, blurb: 'Presentation folders for estimates and walkthroughs.' },
-  { id: 'welcome-kits', name: 'Welcome Kits', priceFrom: 199, blurb: 'A boxed first impression for new customers.' },
+  { id: 'business-cards', name: 'Business Cards', priceFrom: 49, blurb: 'Clean, print-ready cards for every handshake.', image: '/images/prod-business-cards.jpg' },
+  { id: 'nfc-tap-cards', name: 'NFC Tap Cards', priceFrom: 59, blurb: 'Tap to share your review link or contact card.', image: '/images/prod-nfc-cards.jpg' },
+  { id: 'review-stands', name: 'Review Stands', priceFrom: 59, blurb: 'Counter stands that make leaving a review easy.', image: '/images/prod-review-stands.jpg' },
+  { id: 'truck-decals', name: 'Truck Decals', priceFrom: 149, blurb: 'Vehicle branding that works while you drive.', image: '/images/prod-truck-decals.jpg' },
+  { id: 'yard-signs', name: 'Yard Signs', priceFrom: 79, blurb: 'Job-site signs that put your name on the street.', image: '/images/prod-yard-signs.jpg' },
+  { id: 'review-cards', name: 'Review Cards', priceFrom: 29, blurb: 'Leave-behind cards with a clear review prompt.', image: '/images/prod-review-cards.jpg' },
+  { id: 'proposal-folders', name: 'Proposal Folders', priceFrom: 69, blurb: 'Presentation folders for estimates and walkthroughs.', image: '/images/prod-proposal-folders.jpg' },
+  { id: 'welcome-kits', name: 'Welcome Kits', priceFrom: 199, blurb: 'A boxed first impression for new customers.', image: '/images/prod-welcome-kits.jpg' },
 ];
 
 export const HOW_IT_WORKS = [

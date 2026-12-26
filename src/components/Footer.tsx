@@ -28,7 +28,7 @@ export function Footer({ onBookCall }: FooterProps) {
           <h3>Solutions</h3>
           <button type="button" onClick={() => scrollToId('solutions')}>Marketing Systems</button>
           <button type="button" onClick={() => scrollToId('pricing')}>Growth Packages</button>
-          <button type="button" onClick={() => scrollToId('builder')}>Brand Builder</button>
+          <button type="button" onClick={() => scrollToId('brand-builder')}>Brand Builder</button>
         </div>
         <div>
           <h3>Products</h3>

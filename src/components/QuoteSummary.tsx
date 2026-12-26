@@ -25,7 +25,7 @@ export function QuoteSummary() {
       <div className="quote-lines">
         <div className="quote-line">
           <div>
-            <strong>Growth package</strong>
+            <strong>Selected package</strong>
             <div className="section-copy">
               {totals.selected
                 ? `${totals.selected.name} · ${formatMoney(totals.selected.price)}${totals.selected.cadence === 'monthly' ? '/mo' : ' one-time'}`

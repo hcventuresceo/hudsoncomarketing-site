@@ -1,44 +1,35 @@
 import { PRODUCTS } from '../data/catalog';
 import { useKit } from '../context/KitContext';
-import { displayName, formatMoney } from '../lib/kit';
-import { ProductMock } from './ProductMockups';
+import { formatMoney, scrollToId } from '../lib/kit';
 
 export function Products() {
   const { kit, addProduct } = useKit();
-  const name = displayName(kit);
 
   return (
-    <section className="section section-dark" id="products">
+    <section className="section section-ink" id="products">
       <div className="container">
-        <p className="kicker">Branded products</p>
-        <h2 className="section-title" style={{ margin: '10px 0 12px' }}>
-          Shop branded Products
+        <h2 className="section-title center-title light-title">
+          Shop <span className="gold-text">Branded Products</span>
         </h2>
-        <p className="section-copy" style={{ marginBottom: 28 }}>
-          Professional materials built for local businesses. Add any piece to your live kit quote.
-        </p>
+        <p className="section-copy center-copy">Professional materials. Built for your business.</p>
         <div className="product-grid">
           {PRODUCTS.map((product) => (
             <article className="product-card" key={product.id}>
               <div className="product-visual">
-                <ProductMock
-                  id={product.id}
-                  name={name}
-                  logoUrl={kit.logoUrl}
-                  color={kit.accentColor}
-                  industry={kit.industry}
-                />
+                <img src={product.image} alt={product.name} />
               </div>
-              <div className="product-body">
-                <h3>{product.name}</h3>
-                <p className="section-copy">{product.blurb}</p>
-                <div className="product-price">From {formatMoney(product.priceFrom)}</div>
-                <button className="btn btn-outline-gold btn-block" type="button" onClick={() => addProduct(product.id)}>
-                  {kit.quantities[product.id] > 0 ? `Added · ${kit.quantities[product.id]}` : 'Add to Kit'}
-                </button>
-              </div>
+              <h3>{product.name}</h3>
+              <div className="product-price">From {formatMoney(product.priceFrom)}</div>
+              <button className="product-add" type="button" onClick={() => addProduct(product.id)}>
+                {kit.quantities[product.id] > 0 ? `Added · ${kit.quantities[product.id]}` : '+ Add to Kit'}
+              </button>
             </article>
           ))}
+        </div>
+        <div className="center-actions">
+          <button className="btn btn-outline-gold" type="button" onClick={() => scrollToId('brand-builder')}>
+            Open Brand Builder
+          </button>
         </div>
       </div>
     </section>

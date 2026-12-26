@@ -35,7 +35,7 @@ function HomePage({ onBookCall }: { onBookCall: () => void }) {
         <HowItWorks />
         <Industries />
         <TrustBar />
-        <GoldCTA onBookCall={onBookCall} />
+        <GoldCTA />
       </main>
       <Footer onBookCall={onBookCall} />
       <div className="mobile-quote-bar">

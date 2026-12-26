@@ -1,32 +1,54 @@
-import { INDUSTRIES } from '../data/catalog';
+import {
+  Droplets,
+  Fan,
+  HardHat,
+  Home,
+  Paintbrush,
+  Scissors,
+  Sparkles,
+  Trees,
+  Utensils,
+  Zap,
+} from 'lucide-react';
 import { useKit } from '../context/KitContext';
 import { scrollToId } from '../lib/kit';
+import type { Industry } from '../data/catalog';
+
+const INDUSTRY_ICONS: { name: Industry; icon: typeof HardHat }[] = [
+  { name: 'Contractors', icon: HardHat },
+  { name: 'Roofers', icon: Home },
+  { name: 'Landscapers', icon: Trees },
+  { name: 'Electricians', icon: Zap },
+  { name: 'Plumbers', icon: Droplets },
+  { name: 'HVAC', icon: Fan },
+  { name: 'Painters', icon: Paintbrush },
+  { name: 'Cleaning', icon: Sparkles },
+  { name: 'Barbers', icon: Scissors },
+  { name: 'Restaurants', icon: Utensils },
+];
 
 export function Industries() {
   const { setIndustry } = useKit();
 
   return (
-    <section className="section section-dark" id="industries">
+    <section className="section section-white industries-section" id="industries">
       <div className="container">
-        <p className="kicker">Industries</p>
-        <h2 className="section-title" style={{ margin: '10px 0 12px' }}>
+        <h2 className="section-title center-title">
           Built for <span className="gold-text">your industry.</span>
         </h2>
-        <p className="section-copy" style={{ marginBottom: 28 }}>
-          Choose a trade to pre-select it in the Brand Builder.
-        </p>
-        <div className="industry-grid">
-          {INDUSTRIES.map((industry) => (
+        <div className="industry-row">
+          {INDUSTRY_ICONS.map(({ name, icon: Icon }) => (
             <button
-              key={industry}
-              className="industry-card"
+              key={name}
+              className="industry-chip"
               type="button"
               onClick={() => {
-                setIndustry(industry);
-                scrollToId('builder');
+                setIndustry(name);
+                scrollToId('brand-builder');
               }}
             >
-              {industry}
+              <Icon size={22} />
+              <span>{name}</span>
             </button>
           ))}
         </div>

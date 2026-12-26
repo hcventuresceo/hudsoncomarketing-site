@@ -9,7 +9,7 @@ const NAV = [
   { id: 'industries', label: 'Industries' },
   { id: 'how-it-works', label: 'How It Works' },
   { id: 'pricing', label: 'Pricing' },
-  { id: 'builder', label: 'Brand Builder' },
+  { id: 'brand-builder', label: 'Brand Builder' },
 ] as const;
 
 interface HeaderProps {
@@ -55,7 +55,7 @@ export function Header({ onBookCall }: HeaderProps) {
             <ShoppingBag size={18} />
             {totals.itemCount > 0 && <span className="kit-badge">{totals.itemCount}</span>}
           </button>
-          <button className="btn btn-ghost" type="button" onClick={() => go('builder')}>
+          <button className="btn btn-ghost" type="button" onClick={() => go('brand-builder')}>
             Build My Kit
           </button>
           <button className="btn btn-gold" type="button" onClick={onBookCall}>
@@ -79,7 +79,7 @@ export function Header({ onBookCall }: HeaderProps) {
             {item.label}
           </button>
         ))}
-        <button className="btn btn-ghost" type="button" onClick={() => go('builder')}>
+        <button className="btn btn-ghost" type="button" onClick={() => go('brand-builder')}>
           Build My Kit
         </button>
         <button

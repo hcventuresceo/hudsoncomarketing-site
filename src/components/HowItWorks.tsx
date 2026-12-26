@@ -1,24 +1,31 @@
+import { Eye, Pencil, ShoppingCart, Truck, Upload, Wand2 } from 'lucide-react';
 import { HOW_IT_WORKS } from '../data/catalog';
+
+const ICONS = [Upload, Wand2, ShoppingCart, Pencil, Eye, Truck];
 
 export function HowItWorks() {
   return (
-    <section className="section section-light" id="how-it-works">
+    <section className="section section-white" id="how-it-works">
       <div className="container">
-        <p className="kicker">Process</p>
-        <h2 className="section-title" style={{ margin: '10px 0 12px' }}>
-          How It Works
+        <h2 className="section-title center-title">
+          How It <span className="gold-text">Works</span>
         </h2>
-        <p className="section-copy" style={{ marginBottom: 28 }}>
-          Six clear steps from first details to delivered materials.
-        </p>
-        <div className="steps-grid">
-          {HOW_IT_WORKS.map((item) => (
-            <article className="step-card" key={item.step}>
-              <div className="step-num">{item.step}</div>
-              <h3 style={{ margin: '8px 0' }}>{item.title}</h3>
-              <p className="section-copy">{item.body}</p>
-            </article>
-          ))}
+        <div className="steps-flow">
+          {HOW_IT_WORKS.map((item, index) => {
+            const Icon = ICONS[index];
+            return (
+              <article className="step-flow-item" key={item.step}>
+                <div className="step-badge">
+                  <Icon size={22} />
+                </div>
+                <h3>
+                  {index + 1}. {item.title}
+                </h3>
+                <p>{item.body}</p>
+                {index < HOW_IT_WORKS.length - 1 && <span className="step-arrow" aria-hidden="true" />}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

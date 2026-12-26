@@ -1,54 +1,63 @@
-import { Check } from 'lucide-react';
-import { PACKAGES } from '../data/catalog';
+import { Check, Crown, Rocket, TrendingUp } from 'lucide-react';
+import { PACKAGES, type PackageId } from '../data/catalog';
 import { useKit } from '../context/KitContext';
 import { formatMoney, scrollToId } from '../lib/kit';
+
+const ICONS: Record<PackageId, typeof Rocket> = {
+  foundation: Rocket,
+  growth: TrendingUp,
+  booked: Crown,
+};
 
 export function Pricing() {
   const { kit, selectPackage } = useKit();
 
   return (
-    <section className="section section-light" id="pricing">
+    <section className="section section-white" id="pricing">
       <div className="container">
-        <p className="kicker">Pricing</p>
-        <h2 className="section-title" style={{ margin: '10px 0 12px' }}>
-          Pick Your Growth Level
+        <h2 className="section-title center-title">
+          Pick Your <span className="gold-text">Growth Level</span>
         </h2>
-        <p className="section-copy" style={{ marginBottom: 28 }}>
-          Transparent packages for local service businesses. Selecting a tier adds it to your kit quote.
-        </p>
         <div className="pricing-grid">
-          {PACKAGES.map((item) => (
-            <article key={item.id} className={`price-card ${item.popular ? 'popular' : ''}`}>
-              {item.popular && <span className="price-badge">Most Popular</span>}
-              <div>
-                <h3>{item.name}</h3>
-                {item.shortName !== item.name && <p className="section-copy">{item.shortName}</p>}
-                <p className="section-copy">{item.blurb}</p>
-              </div>
-              <div className="price-amount">
-                {formatMoney(item.price)}
-                <small>{item.cadence === 'monthly' ? ' /mo' : ' one-time'}</small>
-              </div>
-              <ul className="feature-list">
-                {item.features.map((feature) => (
-                  <li key={feature}>
-                    <Check size={16} color="#C9A227" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-              <button
-                className={`btn ${item.popular ? 'btn-gold' : 'btn-dark'} btn-block`}
-                type="button"
-                onClick={() => {
-                  selectPackage(item.id);
-                  scrollToId('builder');
-                }}
-              >
-                {kit.selectedPackage === item.id ? 'Selected in Kit' : 'Get Started'}
-              </button>
-            </article>
-          ))}
+          {PACKAGES.map((item) => {
+            const Icon = ICONS[item.id];
+            return (
+              <article key={item.id} className={`price-card ${item.popular ? 'popular' : ''}`}>
+                {item.popular && <span className="price-ribbon">Most Popular</span>}
+                <div className="price-head">
+                  <span className={`price-icon ${item.popular ? 'gold' : ''}`}>
+                    <Icon size={18} />
+                  </span>
+                  <div>
+                    <h3>{item.name}</h3>
+                    <p>{item.blurb}</p>
+                  </div>
+                </div>
+                <div className="price-amount">
+                  {formatMoney(item.price)}
+                  <small>{item.cadence === 'monthly' ? ' /MONTH' : ' ONE-TIME'}</small>
+                </div>
+                <ul className="feature-list">
+                  {item.features.map((feature) => (
+                    <li key={feature}>
+                      <Check size={16} color="#D4AF37" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  className="btn btn-gold btn-block"
+                  type="button"
+                  onClick={() => {
+                    selectPackage(item.id);
+                    scrollToId('brand-builder');
+                  }}
+                >
+                  {kit.selectedPackage === item.id ? 'Selected in Kit' : 'Get Started'}
+                </button>
+              </article>
+            );
+          })}
         </div>
         <p className="pricing-note">No long-term contracts. Cancel anytime.</p>
       </div>
