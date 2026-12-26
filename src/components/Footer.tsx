@@ -1,40 +1,62 @@
-import { Mail, Instagram, Linkedin } from 'lucide-react';
+import { CONTACT, INDUSTRIES, PRODUCTS } from '../data/catalog';
+import { scrollToId } from '../lib/kit';
 
-export function Footer() {
+interface FooterProps {
+  onBookCall: () => void;
+}
+
+export function Footer({ onBookCall }: FooterProps) {
   return (
-    <footer className="py-12 bg-[#141414] border-t border-[#D4AF37]/20">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center">
-          <div className="text-xl mb-2 text-[#F2D27C]">Hudson & Co Marketing</div>
-          <div className="text-sm text-[#E6E6E6] mb-6">Growth & Go-To-Market</div>
-          <div className="flex items-center justify-center gap-6">
-            <a 
-              href="mailto:admin@hudsoncoventures.com" 
-              className="text-[#E6E6E6] hover:text-[#D4AF37] transition-all duration-600 flex items-center gap-2"
-            >
-              <Mail className="size-4" />
-              <span className="text-sm">Email</span>
-            </a>
-            <a 
-              href="https://www.instagram.com/hcv_marketing/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-[#E6E6E6] hover:text-[#D4AF37] transition-all duration-600 flex items-center gap-2"
-            >
-              <Instagram className="size-4" />
-              <span className="text-sm">Instagram</span>
-            </a>
-            <a 
-              href="https://www.linkedin.com/in/ryan-hudson-41a756272/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-[#E6E6E6] hover:text-[#D4AF37] transition-all duration-600 flex items-center gap-2"
-            >
-              <Linkedin className="size-4" />
-              <span className="text-sm">LinkedIn</span>
-            </a>
-          </div>
+    <footer className="site-footer">
+      <div className="container footer-grid">
+        <div>
+          <a className="brand" href="#top">
+            <img src="/logo.png" alt="Hudson & Co. crest" width={42} height={42} />
+            <span className="brand-copy">
+              <strong>HUDSON &amp; CO.</strong>
+              <span>Growth Systems</span>
+            </span>
+          </a>
+          <p className="section-copy" style={{ marginTop: 14 }}>
+            Growth systems and branded materials for local service businesses.
+          </p>
+          <p className="section-copy" style={{ marginTop: 10 }}>
+            {CONTACT.legalName}
+          </p>
         </div>
+        <div>
+          <h3>Solutions</h3>
+          <button type="button" onClick={() => scrollToId('solutions')}>Marketing Systems</button>
+          <button type="button" onClick={() => scrollToId('pricing')}>Growth Packages</button>
+          <button type="button" onClick={() => scrollToId('builder')}>Brand Builder</button>
+        </div>
+        <div>
+          <h3>Products</h3>
+          {PRODUCTS.slice(0, 5).map((product) => (
+            <button key={product.id} type="button" onClick={() => scrollToId('products')}>
+              {product.name}
+            </button>
+          ))}
+        </div>
+        <div>
+          <h3>Industries</h3>
+          {INDUSTRIES.slice(0, 5).map((industry) => (
+            <button key={industry} type="button" onClick={() => scrollToId('industries')}>
+              {industry}
+            </button>
+          ))}
+        </div>
+        <div>
+          <h3>Company</h3>
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href={CONTACT.linkedinRyan} target="_blank" rel="noopener noreferrer">Ryan Hudson</a>
+          <a href={CONTACT.linkedinDeidre} target="_blank" rel="noopener noreferrer">Deidre Hudson</a>
+          <button type="button" onClick={onBookCall}>Book a Call</button>
+        </div>
+      </div>
+      <div className="container" style={{ marginTop: 28, color: '#8d887e', fontSize: 14 }}>
+        © {new Date().getFullYear()} {CONTACT.legalName}. All rights reserved.
       </div>
     </footer>
   );
