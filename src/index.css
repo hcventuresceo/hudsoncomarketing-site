@@ -196,7 +196,7 @@ a {
 .btn-gold {
   background: linear-gradient(180deg, #e0c15a 0%, var(--gold) 48%, var(--gold-deep) 100%);
   color: #14110a;
-  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.22);
+  box-shadow: none;
 }
 
 .btn-ghost {
@@ -1148,7 +1148,7 @@ a {
 
 @media (hover: hover) and (pointer: fine) {
   .btn-gold:hover {
-    box-shadow: 0 10px 28px rgba(212, 175, 55, 0.32);
+    filter: brightness(1.04);
   }
 
   .btn-ghost:hover,
@@ -2145,8 +2145,9 @@ a {
 
 .path-visual img {
   mix-blend-mode: lighten;
-  -webkit-mask-image: radial-gradient(ellipse 74% 78% at 50% 50%, #000 58%, transparent 100%);
-  mask-image: radial-gradient(ellipse 74% 78% at 50% 50%, #000 58%, transparent 100%);
+  background: transparent;
+  -webkit-mask-image: radial-gradient(ellipse 62% 68% at 50% 50%, #000 46%, transparent 78%);
+  mask-image: radial-gradient(ellipse 62% 68% at 50% 50%, #000 46%, transparent 78%);
 }
 
 .path-visual-phone img {
@@ -2166,9 +2167,31 @@ a {
 }
 
 @media (min-width: 760px) {
+  .path-card-brand {
+    position: relative;
+    grid-template-columns: 1fr;
+    min-height: 460px;
+    padding-bottom: 168px;
+  }
+
+  .path-card-brand .path-copy {
+    max-width: 62%;
+  }
+
+  .path-card-brand .path-visual-truck {
+    position: absolute;
+    right: -6px;
+    bottom: 4px;
+    width: 78%;
+    min-height: 0;
+    pointer-events: none;
+  }
+
   .path-card-brand .path-visual-truck img {
-    width: 118%;
-    transform: translateX(4%);
+    width: 100%;
+    transform: none;
+    -webkit-mask-image: radial-gradient(ellipse 78% 72% at 58% 55%, #000 52%, transparent 86%);
+    mask-image: radial-gradient(ellipse 78% 72% at 58% 55%, #000 52%, transparent 86%);
   }
 }
 
@@ -2388,6 +2411,15 @@ a {
 }
 
 @media (max-width: 759px) {
+  .site-shell {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .path-card,
+  .path-visual-truck {
+    scroll-margin-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+
   .hero-photo img {
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 92%, transparent 100%);
     mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 92%, transparent 100%);
@@ -2397,9 +2429,15 @@ a {
     min-height: 0;
   }
 
+  .path-visual-phone {
+    margin-top: 8px;
+  }
+
   .path-visual-phone img {
     transform: none;
     max-height: 280px;
+    -webkit-mask-image: radial-gradient(ellipse 58% 64% at 50% 50%, #000 42%, transparent 74%);
+    mask-image: radial-gradient(ellipse 58% 64% at 50% 50%, #000 42%, transparent 74%);
   }
 
   .path-card-brand {
