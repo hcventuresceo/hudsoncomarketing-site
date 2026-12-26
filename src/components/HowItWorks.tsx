@@ -1,34 +1,30 @@
-import { Eye, Pencil, ShoppingCart, Truck, Upload, Wand2 } from 'lucide-react';
-import { HOW_IT_WORKS } from '../data/catalog';
+import { HOW_IT_WORKS, MARKETING_STEPS } from '../data/catalog';
 import { Reveal } from './Reveal';
 
-const ICONS = [Upload, Wand2, ShoppingCart, Pencil, Eye, Truck];
+export function HowItWorks({ variant = 'brand' }: { variant?: 'brand' | 'marketing' }) {
+  const steps = variant === 'marketing' ? MARKETING_STEPS : HOW_IT_WORKS;
+  const intro =
+    variant === 'marketing'
+      ? 'A managed marketing system, built and run after the strategy call.'
+      : 'From logo and details to approved proofs and delivery.';
 
-export function HowItWorks() {
   return (
-    <section className="section section-white" id="how-it-works">
+    <section className="section section-charcoal" id="how-it-works">
       <div className="container">
-        <h2 className="section-title center-title">
+        <h2 className="section-title center-title light-title">
           How It <span className="gold-text">Works</span>
         </h2>
-        <div className="steps-flow">
-          {HOW_IT_WORKS.map((item, index) => {
-            const Icon = ICONS[index];
-            return (
-              <Reveal key={item.step} delay={index * 45}>
-                <article className="step-flow-item">
-                  <div className="step-badge">
-                    <Icon size={22} />
-                  </div>
-                  <h3>
-                    {index + 1}. {item.title}
-                  </h3>
-                  <p>{item.body}</p>
-                  {index < HOW_IT_WORKS.length - 1 && <span className="step-arrow" aria-hidden="true" />}
-                </article>
-              </Reveal>
-            );
-          })}
+        <p className="section-copy center-copy">{intro}</p>
+        <div className={`steps-elite ${variant === 'marketing' ? 'steps-elite-five' : ''}`}>
+          {steps.map((item, index) => (
+            <Reveal key={item.step} delay={index * 40}>
+              <article className="step-elite">
+                <span className="step-elite-num">{item.step}</span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

@@ -1,5 +1,7 @@
 import { Products } from '../components/Products';
+import { HowItWorks } from '../components/HowItWorks';
 import { SEO } from '../components/SEO';
+import { GoldCTA } from '../components/GoldCTA';
 import { Link } from '../lib/router';
 
 export function ShopPage() {
@@ -23,6 +25,8 @@ export function ShopPage() {
         </div>
       </section>
       <Products showFilters />
+      <HowItWorks variant="brand" />
+      <GoldCTA />
     </>
   );
 }

@@ -46,6 +46,7 @@
     "src/components/SEO.tsx",
     "src/components/StructuredData.tsx",
     "src/components/Reveal.tsx",
+    "src/components/Faq.tsx",
     "api/**/*.ts",
     "vite.config.ts"
   ]

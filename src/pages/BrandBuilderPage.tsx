@@ -1,4 +1,6 @@
 import { BrandBuilder } from '../components/BrandBuilder';
+import { HowItWorks } from '../components/HowItWorks';
+import { GoldCTA } from '../components/GoldCTA';
 import { SEO } from '../components/SEO';
 
 export function BrandBuilderPage() {
@@ -10,6 +12,8 @@ export function BrandBuilderPage() {
         path="/brand-builder"
       />
       <BrandBuilder />
+      <HowItWorks variant="brand" />
+      <GoldCTA />
     </>
   );
 }

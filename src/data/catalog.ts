@@ -126,10 +126,31 @@ export const PRODUCTS: BrandProduct[] = [
 export const HOW_IT_WORKS = [
   { step: '01', title: 'Upload', body: 'Share your logo, colors, and business details.' },
   { step: '02', title: 'AI Builds Your Brand', body: 'We shape a clean look from your name, trade, and files.' },
-  { step: '03', title: 'Choose Products', body: 'Pick the growth package and branded pieces you need.' },
+  { step: '03', title: 'Choose Products', body: 'Pick the branded pieces you need for the truck, counter, and job site.' },
   { step: '04', title: 'Add Notes', body: 'Tell us about offers, service area, or print details.' },
   { step: '05', title: 'Review & Approve', body: 'Confirm the kit quote and proofs before anything is produced.' },
   { step: '06', title: 'Delivered', body: 'Print-ready files and physical pieces, shipped to your door.' },
+] as const;
+
+export const MARKETING_STEPS = [
+  { step: '01', title: 'Strategy Call', body: 'Ryan reviews the jobs you want, the current site, and where calls are leaking.' },
+  { step: '02', title: 'Audit & Blueprint', body: 'We map the website, Google profile, reviews, and follow-up into one plan.' },
+  { step: '03', title: 'System Build', body: 'The pages, profile, review flow, and tracking get built around that plan.' },
+  { step: '04', title: 'Launch & Reviews', body: 'The system goes live and the review path starts working on real jobs.' },
+  { step: '05', title: 'Optimize & Report', body: 'Monthly work keeps the profile, ads, and reporting tied to booked jobs.' },
+] as const;
+
+export const TRADE_CARDS = [
+  { name: 'Contractors', image: '/images/trades/trade-contractors.jpg', outcome: 'More booked remodel jobs' },
+  { name: 'Roofers', image: '/images/trades/trade-roofers.jpg', outcome: 'Storm & replacement leads' },
+  { name: 'Landscapers', image: '/images/trades/trade-landscapers.jpg', outcome: 'Seasonal install inquiries' },
+  { name: 'Electricians', image: '/images/trades/trade-electricians.jpg', outcome: 'Panel & commercial jobs' },
+  { name: 'Plumbers', image: '/images/trades/trade-plumbers.jpg', outcome: 'Emergency and remodel calls' },
+  { name: 'HVAC', image: '/images/trades/trade-hvac.jpg', outcome: 'Service & install calls' },
+  { name: 'Painters', image: '/images/trades/trade-painters.jpg', outcome: 'Interior and exterior bids' },
+  { name: 'Cleaning', image: '/images/trades/trade-cleaning.jpg', outcome: 'Recurring service bookings' },
+  { name: 'Barbers', image: '/images/trades/trade-barbers.jpg', outcome: 'More chairs filled weekly' },
+  { name: 'Restaurants', image: '/images/trades/trade-restaurants.jpg', outcome: 'More local table traffic' },
 ] as const;
 
 export const TRUST_POINTS = [

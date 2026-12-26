@@ -12,9 +12,9 @@ const ICONS: Record<PackageId, typeof Rocket> = {
 
 export function Pricing({ compact = false }: { compact?: boolean }) {
   return (
-    <section className="section section-white" id="pricing">
+    <section className="section section-charcoal" id="pricing">
       <div className="container">
-        <h2 className="section-title center-title">
+        <h2 className="section-title center-title light-title">
           Pick Your <span className="gold-text">Growth Level</span>
         </h2>
         {!compact && (

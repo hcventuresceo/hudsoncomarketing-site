@@ -1,57 +1,45 @@
-import {
-  Droplets,
-  Fan,
-  HardHat,
-  Home,
-  Paintbrush,
-  Scissors,
-  Sparkles,
-  Trees,
-  Utensils,
-  Zap,
-} from 'lucide-react';
+import { TRADE_CARDS } from '../data/catalog';
 import { useKit } from '../context/KitContext';
-import type { Industry } from '../data/catalog';
 import { useRouter } from '../lib/router';
 import { Reveal } from './Reveal';
-
-const INDUSTRY_ICONS: { name: Industry; icon: typeof HardHat }[] = [
-  { name: 'Contractors', icon: HardHat },
-  { name: 'Roofers', icon: Home },
-  { name: 'Landscapers', icon: Trees },
-  { name: 'Electricians', icon: Zap },
-  { name: 'Plumbers', icon: Droplets },
-  { name: 'HVAC', icon: Fan },
-  { name: 'Painters', icon: Paintbrush },
-  { name: 'Cleaning', icon: Sparkles },
-  { name: 'Barbers', icon: Scissors },
-  { name: 'Restaurants', icon: Utensils },
-];
 
 export function Industries() {
   const { setIndustry } = useKit();
   const { navigate } = useRouter();
 
   return (
-    <section className="section section-white industries-section" id="industries">
+    <section className="section section-obsidian industries-section" id="industries">
       <div className="container">
-        <h2 className="section-title center-title">
+        <h2 className="section-title center-title light-title">
           Built for <span className="gold-text">your industry.</span>
         </h2>
+        <p className="section-copy center-copy">
+          Pick the trade that matches the work. The Brand Builder opens with that industry already selected.
+        </p>
         <Reveal>
-          <div className="industry-row">
-            {INDUSTRY_ICONS.map(({ name, icon: Icon }) => (
+          <div className="trade-grid">
+            {TRADE_CARDS.map((trade) => (
               <button
-                key={name}
-                className="industry-chip"
+                key={trade.name}
+                className="trade-card"
                 type="button"
                 onClick={() => {
-                  setIndustry(name);
+                  setIndustry(trade.name);
                   navigate('/brand-builder');
                 }}
               >
-                <Icon size={22} />
-                <span>{name}</span>
+                <img
+                  src={trade.image}
+                  alt={`${trade.name} at work`}
+                  width={1152}
+                  height={864}
+                  loading="lazy"
+                />
+                <span className="trade-card-scrim" />
+                <span className="trade-card-copy">
+                  <strong>{trade.name}</strong>
+                  <em>{trade.outcome}</em>
+                </span>
               </button>
             ))}
           </div>

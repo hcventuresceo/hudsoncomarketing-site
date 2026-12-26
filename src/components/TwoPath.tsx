@@ -22,9 +22,11 @@ const BRAND_POINTS = [
 
 export function TwoPath() {
   return (
-    <section className="section section-white" id="solutions">
+    <section className="section section-obsidian" id="solutions">
       <div className="container">
-        <h2 className="section-title center-title">Two ways we help your business grow.</h2>
+        <h2 className="section-title center-title light-title">
+          Two ways we help your business <span className="gold-text">grow.</span>
+        </h2>
         <div className="path-grid">
           <Reveal>
             <article className="path-card">

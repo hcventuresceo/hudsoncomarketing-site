@@ -1,24 +1,12 @@
+import { Check } from 'lucide-react';
 import { PACKAGES } from '../data/catalog';
 import { HowItWorks } from '../components/HowItWorks';
 import { Industries } from '../components/Industries';
 import { Pricing } from '../components/Pricing';
 import { SEO } from '../components/SEO';
 import { GoldCTA } from '../components/GoldCTA';
-
-const FAQ = [
-  {
-    q: 'Do I buy a marketing package in the cart?',
-    a: 'No. Growth Level packages start with a call so the system can be scoped to the business first.',
-  },
-  {
-    q: 'Can I cancel a monthly plan?',
-    a: 'Yes. Monthly plans have no long-term contract and can be canceled anytime.',
-  },
-  {
-    q: 'What happens on the call?',
-    a: 'Ryan reviews the current website, Google profile, reviews, and the jobs you want more of, then recommends a Growth Level.',
-  },
-] as const;
+import { Faq } from '../components/Faq';
+import { Link } from '../lib/router';
 
 export function MarketingPage() {
   return (
@@ -38,37 +26,40 @@ export function MarketingPage() {
         </div>
       </section>
       <Pricing />
-      <section className="section section-white">
+      <section className="section section-obsidian">
         <div className="container">
-          <h2 className="section-title center-title">What each Growth Level includes</h2>
+          <h2 className="section-title center-title light-title">
+            What each <span className="gold-text">Growth Level</span> includes
+          </h2>
+          <p className="section-copy center-copy">
+            Compare the work in each package, then book the call that matches the jobs you want.
+          </p>
           <div className="deliverable-grid">
             {PACKAGES.map((item) => (
-              <article className="deliverable-card" key={item.id}>
+              <article className={`deliverable-card ${item.popular ? 'is-popular' : ''}`} key={item.id}>
+                {item.popular && <span className="deliverable-flag">Most Popular</span>}
+                <p className="kicker">{item.shortName}</p>
                 <h3>{item.name}</h3>
-                <p>{item.blurb}</p>
+                <p className="deliverable-blurb">{item.blurb}</p>
                 <ul>
                   {item.features.map((feature) => (
-                    <li key={feature}>{feature}</li>
+                    <li key={feature}>
+                      <Check size={16} />
+                      <span>{feature}</span>
+                    </li>
                   ))}
                 </ul>
+                <Link className="btn btn-gold btn-block" to={`/book?plan=${item.id}`}>
+                  Book a Call
+                </Link>
               </article>
             ))}
           </div>
         </div>
       </section>
-      <HowItWorks />
+      <HowItWorks variant="marketing" />
       <Industries />
-      <section className="section section-white">
-        <div className="container faq-list">
-          <h2 className="section-title center-title">Questions contractors ask first</h2>
-          {FAQ.map((item) => (
-            <article className="faq-item" key={item.q}>
-              <h3>{item.q}</h3>
-              <p>{item.a}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <Faq />
       <GoldCTA />
     </>
   );

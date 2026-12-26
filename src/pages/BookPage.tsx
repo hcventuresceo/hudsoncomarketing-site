@@ -1,6 +1,8 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { CONTACT, INDUSTRIES, PACKAGES, type Industry } from '../data/catalog';
 import { SEO } from '../components/SEO';
+import { Faq } from '../components/Faq';
+import { GoldCTA } from '../components/GoldCTA';
 import { getPackage, resolvePlanParam } from '../lib/kit';
 import { useRouter } from '../lib/router';
 
@@ -150,6 +152,8 @@ export function BookPage() {
           )}
         </div>
       </section>
+      <Faq />
+      <GoldCTA />
     </>
   );
 }

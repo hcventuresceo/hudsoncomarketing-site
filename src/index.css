@@ -123,6 +123,21 @@ a {
   color: var(--white);
 }
 
+.section-obsidian {
+  background: #09090b;
+  color: #ffffff;
+}
+
+.section-charcoal {
+  background: #121215;
+  color: #ffffff;
+}
+
+.section-charcoal .section-copy,
+.section-obsidian .section-copy {
+  color: #c8c4bb;
+}
+
 .section-elev {
   background: var(--bg-elev);
 }
@@ -1640,7 +1655,7 @@ a {
 }
 
 .industries-section {
-  padding-top: 24px;
+  padding-top: 88px;
 }
 
 .industry-row {
@@ -2529,24 +2544,256 @@ a {
   color: #f2d27c;
 }
 
-.deliverable-grid,
-.faq-list {
+.deliverable-grid {
   display: grid;
-  gap: 16px;
+  gap: 18px;
 }
 
-.deliverable-card,
-.faq-item {
-  padding: 20px;
-  border: 1px solid rgba(15, 15, 18, 0.08);
-  border-radius: 16px;
-  background: #ffffff;
-  color: #111113;
+.deliverable-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 24px 24px;
+  border-radius: 20px;
+  background: #121215;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.deliverable-card.is-popular {
+  border-color: rgba(212, 175, 55, 0.55);
+  background: #09090b;
+  box-shadow:
+    inset 0 1px 0 rgba(229, 185, 78, 0.28),
+    0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.deliverable-card h3 {
+  color: #ffffff;
+  font-size: 1.45rem;
+}
+
+.deliverable-blurb {
+  color: #c8c4bb;
 }
 
 .deliverable-card ul {
-  margin: 12px 0 0;
-  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.deliverable-card li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  color: #efece4;
+}
+
+.deliverable-card li svg {
+  color: #d4af37;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.deliverable-flag {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: #14110a;
+  background: #d4af37;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 8px;
+  border-radius: 999px;
+}
+
+.steps-elite {
+  display: grid;
+  gap: 14px;
+}
+
+.step-elite {
+  min-height: 100%;
+  padding: 22px 18px 20px;
+  border-radius: 18px;
+  background: #09090b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.step-elite-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: #d4af37;
+  color: #14110a;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.step-elite h3 {
+  color: #ffffff;
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+
+.step-elite p {
+  color: #c8c4bb;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.trade-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.trade-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: #121215;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.trade-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.trade-card-scrim {
+  position: absolute;
+  inset: auto 0 0;
+  height: 58%;
+  background: linear-gradient(180deg, transparent, rgba(9, 9, 11, 0.92));
+  pointer-events: none;
+}
+
+.trade-card-copy {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  display: grid;
+  gap: 2px;
+}
+
+.trade-card-copy strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.trade-card-copy em {
+  color: #e5b94e;
+  font-style: normal;
+  font-size: 0.82rem;
+}
+
+.faq-shell {
+  max-width: 860px;
+}
+
+.faq-accordion {
+  display: grid;
+  gap: 10px;
+}
+
+.faq-row {
+  border-radius: 16px;
+  background: #09090b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.faq-row.is-open {
+  border-color: rgba(212, 175, 55, 0.55);
+}
+
+.faq-row h3 {
+  margin: 0;
+}
+
+.faq-row button {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.faq-toggle {
+  color: #d4af37;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms var(--ease-out);
+}
+
+.faq-row.is-open .faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel p {
+  overflow: hidden;
+  margin: 0;
+  padding: 0 16px;
+  color: #c8c4bb;
+}
+
+.faq-row.is-open .faq-panel p {
+  padding-bottom: 16px;
+}
+
+.trust-chip {
+  padding: 16px;
+  border-radius: 16px;
+  background: #121215;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trade-card:hover {
+    border-color: rgba(212, 175, 55, 0.7);
+    transform: translateY(-2px);
+  }
+
+  .trade-card {
+    transition: transform 180ms var(--ease-out), border-color 160ms ease;
+  }
 }
 
 .qty-controls button:last-child {
@@ -2554,8 +2801,82 @@ a {
   padding: 0 10px;
 }
 
+.price-card,
+.price-card.popular {
+  background: #09090b;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.price-card.popular {
+  border-color: rgba(212, 175, 55, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(229, 185, 78, 0.28),
+    0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.price-card h3,
+.price-card .price-head h3,
+.price-card .price-amount {
+  color: #ffffff;
+}
+
+.price-card .price-head p,
+.price-card .price-amount small,
+.pricing-note {
+  color: #c8c4bb;
+}
+
+.price-card .feature-list li {
+  color: #efece4;
+}
+
+.steps-elite > * {
+  height: 100%;
+}
+
+.step-elite {
+  height: 100%;
+}
+
+.trade-card:focus-visible,
+.faq-row button:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 3px;
+}
+
 @media (min-width: 760px) {
   .deliverable-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .steps-elite {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .trade-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .steps-elite-five {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .trade-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-panel,
+  .trade-card {
+    transition: none;
+  }
+
+  .trade-card:hover {
+    transform: none;
   }
 }

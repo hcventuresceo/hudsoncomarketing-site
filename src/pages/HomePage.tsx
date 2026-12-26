@@ -5,6 +5,7 @@ import { Products } from '../components/Products';
 import { HowItWorks } from '../components/HowItWorks';
 import { Industries } from '../components/Industries';
 import { TrustBar } from '../components/TrustBar';
+import { Faq } from '../components/Faq';
 import { GoldCTA } from '../components/GoldCTA';
 import { SEO } from '../components/SEO';
 import { Link } from '../lib/router';
@@ -32,9 +33,10 @@ export function HomePage() {
           </Link>
         </div>
       </section>
-      <HowItWorks />
+      <HowItWorks variant="marketing" />
       <Industries />
       <TrustBar />
+      <Faq />
       <GoldCTA />
     </>
   );
