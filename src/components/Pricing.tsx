@@ -1,7 +1,7 @@
 import { Check, Crown, Rocket, TrendingUp } from 'lucide-react';
 import { PACKAGES, type PackageId } from '../data/catalog';
-import { useKit } from '../context/KitContext';
-import { formatMoney, scrollToId } from '../lib/kit';
+import { formatMoney } from '../lib/kit';
+import { Link } from '../lib/router';
 import { Reveal } from './Reveal';
 
 const ICONS: Record<PackageId, typeof Rocket> = {
@@ -10,15 +10,18 @@ const ICONS: Record<PackageId, typeof Rocket> = {
   booked: Crown,
 };
 
-export function Pricing() {
-  const { kit, selectPackage } = useKit();
-
+export function Pricing({ compact = false }: { compact?: boolean }) {
   return (
     <section className="section section-white" id="pricing">
       <div className="container">
         <h2 className="section-title center-title">
           Pick Your <span className="gold-text">Growth Level</span>
         </h2>
+        {!compact && (
+          <p className="section-copy center-copy">
+            Managed marketing packages start with a call. They are never added to the brand-asset cart.
+          </p>
+        )}
         <div className="pricing-grid">
           {PACKAGES.map((item, index) => {
             const Icon = ICONS[item.id];
@@ -47,16 +50,9 @@ export function Pricing() {
                       </li>
                     ))}
                   </ul>
-                  <button
-                    className="btn btn-gold btn-block"
-                    type="button"
-                    onClick={() => {
-                      selectPackage(item.id);
-                      scrollToId('brand-builder');
-                    }}
-                  >
-                    {kit.selectedPackage === item.id ? 'Selected in Kit' : 'Get Started'}
-                  </button>
+                  <Link className="btn btn-gold btn-block" to={`/book?plan=${item.id}`}>
+                    Book a Call
+                  </Link>
                 </article>
               </Reveal>
             );

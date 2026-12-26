@@ -11,8 +11,8 @@ import {
   Zap,
 } from 'lucide-react';
 import { useKit } from '../context/KitContext';
-import { scrollToId } from '../lib/kit';
 import type { Industry } from '../data/catalog';
+import { useRouter } from '../lib/router';
 import { Reveal } from './Reveal';
 
 const INDUSTRY_ICONS: { name: Industry; icon: typeof HardHat }[] = [
@@ -30,6 +30,7 @@ const INDUSTRY_ICONS: { name: Industry; icon: typeof HardHat }[] = [
 
 export function Industries() {
   const { setIndustry } = useKit();
+  const { navigate } = useRouter();
 
   return (
     <section className="section section-white industries-section" id="industries">
@@ -46,7 +47,7 @@ export function Industries() {
                 type="button"
                 onClick={() => {
                   setIndustry(name);
-                  scrollToId('brand-builder');
+                  navigate('/brand-builder');
                 }}
               >
                 <Icon size={22} />

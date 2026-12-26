@@ -4,6 +4,8 @@ import { displayName, websiteError } from '../lib/kit';
 import { LivePreviewSet } from './ProductMockups';
 import { QuoteSummary } from './QuoteSummary';
 import { Reveal } from './Reveal';
+import { Link } from '../lib/router';
+import { buildMailto, cartItemCount } from '../lib/kit';
 
 export function BrandBuilder() {
   const {
@@ -16,6 +18,7 @@ export function BrandBuilder() {
     setNotes,
     uploadLogo,
     clearLogo,
+    setQuoteOpen,
   } = useKit();
 
   const name = displayName(kit);
@@ -140,6 +143,24 @@ export function BrandBuilder() {
                   industry={kit.industry}
                   website={urlError ? '' : kit.website}
                 />
+              </div>
+              <div className="builder-panel">
+                <p className="kicker">Next step</p>
+                <h3 className="preview-name">Add this kit or request a proof</h3>
+                <p className="section-copy">
+                  Brand assets can go to Stripe Checkout with these Brand Builder details attached. Custom proofs can also be emailed for review.
+                </p>
+                <div className="quote-actions">
+                  <button className="btn btn-gold btn-block" type="button" onClick={() => setQuoteOpen(true)}>
+                    {cartItemCount(kit) > 0 ? 'Open Kit Cart' : 'Open Kit Cart to add assets'}
+                  </button>
+                  <Link className="btn btn-outline-gold btn-block" to="/shop">
+                    Choose brand assets
+                  </Link>
+                  <a className="btn btn-ghost btn-block" href={buildMailto(kit)}>
+                    Request a custom proof
+                  </a>
+                </div>
               </div>
               <QuoteSummary />
             </div>

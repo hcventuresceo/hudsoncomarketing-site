@@ -10,7 +10,9 @@ import {
 } from 'react';
 import { ACCENT_COLORS, type Industry, type PackageId, type ProductId } from '../data/catalog';
 import {
-  initialKitState,
+  clearPersistedCart,
+  loadPersistedKit,
+  persistKit,
   sanitizeBusinessName,
   validateLogoFile,
   type KitState,
@@ -31,12 +33,13 @@ interface KitContextValue {
   setQuantity: (id: ProductId, quantity: number) => void;
   uploadLogo: (file: File | null) => Promise<void>;
   clearLogo: () => void;
+  clearCart: () => void;
 }
 
 const KitContext = createContext<KitContextValue | null>(null);
 
 export function KitProvider({ children }: { children: ReactNode }) {
-  const [kit, setKit] = useState<KitState>(initialKitState);
+  const [kit, setKit] = useState<KitState>(() => loadPersistedKit());
   const [logoError, setLogoError] = useState<string | null>(null);
   const [quoteOpen, setQuoteOpen] = useState(false);
   const logoUrlRef = useRef<string | null>(null);
@@ -49,6 +52,10 @@ export function KitProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => () => revokeLogo(), [revokeLogo]);
+
+  useEffect(() => {
+    persistKit(kit);
+  }, [kit]);
 
   const setBusinessName = useCallback((value: string) => {
     setKit((prev) => ({ ...prev, businessName: sanitizeBusinessName(value) }));
@@ -79,12 +86,12 @@ export function KitProvider({ children }: { children: ReactNode }) {
   const addProduct = useCallback((id: ProductId) => {
     setKit((prev) => ({
       ...prev,
-      quantities: { ...prev.quantities, [id]: prev.quantities[id] + 1 },
+      quantities: { ...prev.quantities, [id]: Math.min(50, prev.quantities[id] + 1) },
     }));
   }, []);
 
   const setQuantity = useCallback((id: ProductId, quantity: number) => {
-    const next = Math.max(0, Math.min(20, Math.floor(quantity)));
+    const next = Math.max(0, Math.min(50, Math.floor(quantity)));
     setKit((prev) => ({
       ...prev,
       quantities: { ...prev.quantities, [id]: next },
@@ -96,6 +103,10 @@ export function KitProvider({ children }: { children: ReactNode }) {
     setLogoError(null);
     setKit((prev) => ({ ...prev, logoUrl: null, logoName: null }));
   }, [revokeLogo]);
+
+  const clearCart = useCallback(() => {
+    setKit((prev) => clearPersistedCart(prev));
+  }, []);
 
   const uploadLogo = useCallback(
     async (file: File | null) => {
@@ -130,6 +141,7 @@ export function KitProvider({ children }: { children: ReactNode }) {
       setQuantity,
       uploadLogo,
       clearLogo,
+      clearCart,
     }),
     [
       kit,
@@ -145,6 +157,7 @@ export function KitProvider({ children }: { children: ReactNode }) {
       setQuantity,
       uploadLogo,
       clearLogo,
+      clearCart,
     ],
   );
 

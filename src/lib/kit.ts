@@ -46,6 +46,68 @@ export const initialKitState = (): KitState => ({
   notes: '',
 });
 
+const CART_STORAGE_KEY = 'hudson-kit-cart-v1';
+
+export function loadPersistedKit(): KitState {
+  const base = initialKitState();
+  if (typeof window === 'undefined') return base;
+  try {
+    const raw = window.localStorage.getItem(CART_STORAGE_KEY);
+    if (!raw) return base;
+    const parsed = JSON.parse(raw) as Partial<KitState>;
+    const quantities = emptyQuantities();
+    for (const id of Object.keys(quantities) as ProductId[]) {
+      const value = parsed.quantities?.[id];
+      quantities[id] = typeof value === 'number' ? Math.max(0, Math.min(50, Math.floor(value))) : 0;
+    }
+    return {
+      ...base,
+      businessName: typeof parsed.businessName === 'string' ? sanitizeBusinessName(parsed.businessName) : '',
+      industry: typeof parsed.industry === 'string' ? (parsed.industry as KitState['industry']) : '',
+      website: typeof parsed.website === 'string' ? parsed.website.slice(0, 200) : '',
+      accentColor: typeof parsed.accentColor === 'string' ? parsed.accentColor : base.accentColor,
+      notes: typeof parsed.notes === 'string' ? parsed.notes.slice(0, 800) : '',
+      quantities,
+    };
+  } catch {
+    return base;
+  }
+}
+
+export function persistKit(state: KitState) {
+  if (typeof window === 'undefined') return;
+  const payload = {
+    businessName: state.businessName,
+    industry: state.industry,
+    website: state.website,
+    accentColor: state.accentColor,
+    notes: state.notes,
+    quantities: state.quantities,
+  };
+  window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(payload));
+}
+
+export function clearPersistedCart(state: KitState): KitState {
+  return { ...state, quantities: emptyQuantities() };
+}
+
+export function cartItemCount(state: KitState): number {
+  return PRODUCTS.reduce((sum, product) => sum + state.quantities[product.id], 0);
+}
+
+export function cartSubtotal(state: KitState): number {
+  return PRODUCTS.reduce((sum, product) => sum + product.priceFrom * state.quantities[product.id], 0);
+}
+
+export function resolvePlanParam(value: string | null): PackageId | '' {
+  if (!value) return '';
+  const key = value.trim().toLowerCase();
+  if (key === 'foundation' || key === 'starter') return 'foundation';
+  if (key === 'growth') return 'growth';
+  if (key === 'booked' || key === 'scale') return 'booked';
+  return '';
+}
+
 export function displayName(state: KitState): string {
   const trimmed = state.businessName.trim();
   return trimmed || 'Your Business';

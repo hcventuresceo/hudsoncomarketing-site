@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react';
-import { scrollToId } from '../lib/kit';
+import { Link } from '../lib/router';
 import { Reveal } from './Reveal';
 
 const CUSTOMER_POINTS = [
@@ -41,12 +41,12 @@ export function TwoPath() {
                     </li>
                   ))}
                 </ul>
-                <button className="btn btn-gold" type="button" onClick={() => scrollToId('pricing')}>
+                <Link className="btn btn-gold" to="/marketing">
                   Explore Marketing Solutions
                   <span className="btn-arrow" aria-hidden="true">
                     →
                   </span>
-                </button>
+                </Link>
               </div>
               <div className="path-visual path-visual-phone">
                 <img
@@ -74,12 +74,12 @@ export function TwoPath() {
                     </li>
                   ))}
                 </ul>
-                <button className="btn btn-gold" type="button" onClick={() => scrollToId('products')}>
+                <Link className="btn btn-gold" to="/shop">
                   Shop Brand Assets
                   <span className="btn-arrow" aria-hidden="true">
                     →
                   </span>
-                </button>
+                </Link>
               </div>
               <div className="path-visual path-visual-truck">
                 <img

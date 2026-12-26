@@ -1,26 +1,23 @@
 import { useEffect, useState } from 'react';
 import { Menu, ShoppingBag, X } from 'lucide-react';
 import { useKit } from '../context/KitContext';
-import { kitTotals, scrollToId } from '../lib/kit';
+import { cartItemCount } from '../lib/kit';
+import { Link, useRouter } from '../lib/router';
 
 const NAV = [
-  { id: 'solutions', label: 'Solutions' },
-  { id: 'products', label: 'Products' },
-  { id: 'industries', label: 'Industries' },
-  { id: 'how-it-works', label: 'How It Works' },
-  { id: 'pricing', label: 'Pricing' },
-  { id: 'brand-builder', label: 'Brand Builder' },
+  { to: '/', label: 'Home' },
+  { to: '/marketing', label: 'Marketing Systems' },
+  { to: '/shop', label: 'Brand Assets' },
+  { to: '/brand-builder', label: 'Brand Builder' },
+  { to: '/book', label: 'Book a Call' },
 ] as const;
 
-interface HeaderProps {
-  onBookCall: () => void;
-}
-
-export function Header({ onBookCall }: HeaderProps) {
+export function Header() {
   const { kit, setQuoteOpen } = useKit();
+  const { path } = useRouter();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const totals = kitTotals(kit);
+  const count = cartItemCount(kit);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -29,35 +26,30 @@ export function Header({ onBookCall }: HeaderProps) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const go = (id: string) => {
+  useEffect(() => {
     setOpen(false);
-    scrollToId(id);
-  };
+  }, [path]);
 
   return (
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container header-inner">
-        <a
-          className="brand"
-          href="#top"
-          onClick={(event) => {
-            event.preventDefault();
-            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-          }}
-        >
+        <Link className="brand" to="/">
           <img src="/logo.png" alt="Hudson & Co. crest" width={42} height={42} />
           <span className="brand-copy">
             <strong>HUDSON &amp; CO.</strong>
             <span>Growth Systems</span>
           </span>
-        </a>
+        </Link>
 
         <nav className="nav-desktop" aria-label="Primary">
           {NAV.map((item) => (
-            <button key={item.id} className="nav-link" type="button" onClick={() => go(item.id)}>
+            <Link
+              key={item.to}
+              className={`nav-link ${path === item.to ? 'is-active' : ''}`}
+              to={item.to}
+            >
               {item.label}
-            </button>
+            </Link>
           ))}
         </nav>
 
@@ -65,18 +57,18 @@ export function Header({ onBookCall }: HeaderProps) {
           <button
             className="icon-btn kit-count"
             type="button"
-            aria-label="Open kit quote"
+            aria-label="Open kit cart"
             onClick={() => setQuoteOpen(true)}
           >
             <ShoppingBag size={18} />
-            {totals.itemCount > 0 && <span className="kit-badge">{totals.itemCount}</span>}
+            {count > 0 && <span className="kit-badge">{count}</span>}
           </button>
-          <button className="btn btn-ghost" type="button" onClick={() => go('brand-builder')}>
+          <Link className="btn btn-ghost" to="/brand-builder">
             Build My Kit
-          </button>
-          <button className="btn btn-gold" type="button" onClick={onBookCall}>
+          </Link>
+          <Link className="btn btn-gold" to="/book">
             Book a Call
-          </button>
+          </Link>
           <button
             className="icon-btn menu-toggle"
             type="button"
@@ -91,23 +83,20 @@ export function Header({ onBookCall }: HeaderProps) {
 
       <div className={`container mobile-nav ${open ? 'open' : ''}`}>
         {NAV.map((item) => (
-          <button key={item.id} className="nav-link" type="button" onClick={() => go(item.id)}>
+          <Link
+            key={item.to}
+            className={`nav-link ${path === item.to ? 'is-active' : ''}`}
+            to={item.to}
+          >
             {item.label}
-          </button>
+          </Link>
         ))}
-        <button className="btn btn-ghost" type="button" onClick={() => go('brand-builder')}>
+        <Link className="btn btn-ghost" to="/brand-builder">
           Build My Kit
-        </button>
-        <button
-          className="btn btn-gold"
-          type="button"
-          onClick={() => {
-            setOpen(false);
-            onBookCall();
-          }}
-        >
+        </Link>
+        <Link className="btn btn-gold" to="/book">
           Book a Call
-        </button>
+        </Link>
       </div>
     </header>
   );

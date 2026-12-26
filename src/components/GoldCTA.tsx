@@ -1,4 +1,4 @@
-import { CONTACT } from '../data/catalog';
+import { Link } from '../lib/router';
 
 export function GoldCTA() {
   return (
@@ -8,17 +8,12 @@ export function GoldCTA() {
           <h2>Ready to grow your business?</h2>
           <p>Let&apos;s build your system. Get more calls, more reviews, and more jobs.</p>
         </div>
-        <a
-          className="btn btn-dark"
-          href={CONTACT.calendly}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <Link className="btn btn-dark" to="/book">
           Book a Call Now
           <span className="btn-arrow" aria-hidden="true">
             →
           </span>
-        </a>
+        </Link>
       </div>
     </section>
   );

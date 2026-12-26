@@ -18,9 +18,9 @@ export function QuoteDrawer() {
   return (
     <div className={`quote-drawer ${quoteOpen ? 'open' : ''}`} aria-hidden={!quoteOpen}>
       <button className="quote-backdrop" type="button" aria-label="Close quote" onClick={() => setQuoteOpen(false)} />
-      <div className="quote-sheet" role="dialog" aria-modal="true" aria-label="Kit quote">
+      <div className="quote-sheet" role="dialog" aria-modal="true" aria-label="Kit cart">
         <div className="quote-sheet-head">
-          <strong>Kit Quote</strong>
+          <strong>Kit Cart</strong>
           <button className="icon-btn" type="button" aria-label="Close quote" onClick={() => setQuoteOpen(false)}>
             <X size={18} />
           </button>

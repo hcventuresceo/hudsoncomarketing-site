@@ -1,6 +1,6 @@
 import { Check } from 'lucide-react';
 import { TRUST_POINTS } from '../data/catalog';
-import { scrollToId } from '../lib/kit';
+import { Link } from '../lib/router';
 
 const POINTS = [
   'Websites that convert',
@@ -33,15 +33,15 @@ export function Hero() {
             ))}
           </ul>
           <div className="hero-ctas">
-            <button className="btn btn-gold" type="button" onClick={() => scrollToId('pricing')}>
+            <Link className="btn btn-gold" to="/marketing">
               See Packages
               <span className="btn-arrow" aria-hidden="true">
                 →
               </span>
-            </button>
-            <button className="btn btn-ghost" type="button" onClick={() => scrollToId('products')}>
+            </Link>
+            <Link className="btn btn-ghost" to="/shop">
               Shop Products
-            </button>
+            </Link>
           </div>
           <div className="hero-trust">
             {HERO_TRUST.map((item) => (

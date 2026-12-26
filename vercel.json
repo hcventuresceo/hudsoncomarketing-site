@@ -1,5 +1,9 @@
 {
   "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -13,7 +17,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-k6u2k0HhI7gUI4p6GwEpQ3ht5WyAJ8l3hjbmaQ3u2qY=' 'sha256-ZMb2Nb0pGlg/8sA2T4atZXFv0dPQbROEG76BsJ09TbE='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; frame-src https://calendly.com https://*.calendly.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'sha256-k6u2k0HhI7gUI4p6GwEpQ3ht5WyAJ8l3hjbmaQ3u2qY=' 'sha256-ZMb2Nb0pGlg/8sA2T4atZXFv0dPQbROEG76BsJ09TbE='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' https://api.stripe.com; frame-src https://calendly.com https://*.calendly.com https://checkout.stripe.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto: https://checkout.stripe.com; object-src 'none'; upgrade-insecure-requests"
         }
       ]
     }

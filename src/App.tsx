@@ -1,48 +1,56 @@
-import { useState } from 'react';
 import { KitProvider, useKit } from './context/KitContext';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { TwoPath } from './components/TwoPath';
-import { Pricing } from './components/Pricing';
-import { Products } from './components/Products';
-import { BrandBuilder } from './components/BrandBuilder';
-import { HowItWorks } from './components/HowItWorks';
-import { Industries } from './components/Industries';
-import { TrustBar } from './components/TrustBar';
-import { GoldCTA } from './components/GoldCTA';
 import { Footer } from './components/Footer';
 import { QuoteDrawer } from './components/QuoteDrawer';
-import { BookingPage } from './components/BookingPage';
-import { SEO } from './components/SEO';
 import { StructuredData } from './components/StructuredData';
-import { kitTotals, formatMoney } from './lib/kit';
+import { cartItemCount, cartSubtotal, formatMoney } from './lib/kit';
+import { RouterProvider, useRouter } from './lib/router';
+import { HomePage } from './pages/HomePage';
+import { MarketingPage } from './pages/MarketingPage';
+import { ShopPage } from './pages/ShopPage';
+import { BrandBuilderPage } from './pages/BrandBuilderPage';
+import { BookPage } from './pages/BookPage';
+import { CheckoutSuccessPage } from './pages/CheckoutSuccessPage';
+import { CheckoutCancelPage } from './pages/CheckoutCancelPage';
 
-function HomePage({ onBookCall }: { onBookCall: () => void }) {
+function CurrentPage() {
+  const { path } = useRouter();
+  switch (path) {
+    case '/':
+      return <HomePage />;
+    case '/marketing':
+      return <MarketingPage />;
+    case '/shop':
+      return <ShopPage />;
+    case '/brand-builder':
+      return <BrandBuilderPage />;
+    case '/book':
+      return <BookPage />;
+    case '/checkout/success':
+      return <CheckoutSuccessPage />;
+    case '/checkout/cancel':
+      return <CheckoutCancelPage />;
+    default:
+      return <HomePage />;
+  }
+}
+
+function AppShell() {
   const { kit, setQuoteOpen } = useKit();
-  const totals = kitTotals(kit);
+  const count = cartItemCount(kit);
 
   return (
     <div className="site-shell">
-      <SEO />
       <StructuredData />
-      <Header onBookCall={onBookCall} />
+      <Header />
       <main>
-        <Hero />
-        <TwoPath />
-        <Pricing />
-        <Products />
-        <BrandBuilder />
-        <HowItWorks />
-        <Industries />
-        <TrustBar />
-        <GoldCTA />
+        <CurrentPage />
       </main>
-      <Footer onBookCall={onBookCall} />
+      <Footer />
       <div className="mobile-quote-bar">
         <button className="btn btn-gold btn-block" type="button" onClick={() => setQuoteOpen(true)}>
           <span className="tabular-nums">
-            View Kit Quote · {formatMoney(totals.oneTime)}
-            {totals.monthly > 0 ? ` + ${formatMoney(totals.monthly)}/mo` : ''}
+            View Kit Cart · {count} · {formatMoney(cartSubtotal(kit))}
           </span>
         </button>
       </div>
@@ -52,22 +60,11 @@ function HomePage({ onBookCall }: { onBookCall: () => void }) {
 }
 
 export default function App() {
-  const [view, setView] = useState<'home' | 'booking'>('home');
-
   return (
     <KitProvider>
-      {view === 'booking' ? (
-        <>
-          <SEO
-            title="Book a Growth Systems Call | Hudson & Co."
-            description="Schedule a call with Hudson & Co. to talk through growth systems, branding, and a kit quote for your local business."
-            path="/booking"
-          />
-          <BookingPage onBack={() => setView('home')} />
-        </>
-      ) : (
-        <HomePage onBookCall={() => setView('booking')} />
-      )}
+      <RouterProvider>
+        <AppShell />
+      </RouterProvider>
     </KitProvider>
   );
 }
