@@ -7,7 +7,9 @@ const POINTS = [
   'Branded materials that look professional',
   'Google Business Profile that ranks',
   'Ongoing management that drives results',
-];
+] as const;
+
+const HERO_TRUST = TRUST_POINTS.slice(0, 3);
 
 export function Hero() {
   return (
@@ -18,6 +20,7 @@ export function Hero() {
             More Jobs.
             <span>Less Guesswork.</span>
           </h1>
+          <span className="hero-rule" aria-hidden="true" />
           <p className="hero-lead">
             Everything your business needs to get found, build trust, and win more work.
           </p>
@@ -32,13 +35,16 @@ export function Hero() {
           <div className="hero-ctas">
             <button className="btn btn-gold" type="button" onClick={() => scrollToId('pricing')}>
               See Packages
+              <span className="btn-arrow" aria-hidden="true">
+                →
+              </span>
             </button>
             <button className="btn btn-ghost" type="button" onClick={() => scrollToId('products')}>
               Shop Products
             </button>
           </div>
           <div className="hero-trust">
-            {TRUST_POINTS.slice(0, 3).map((item) => (
+            {HERO_TRUST.map((item) => (
               <div className="hero-trust-item" key={item.title}>
                 <Check size={14} />
                 <span>{item.title}</span>
@@ -48,7 +54,7 @@ export function Hero() {
         </div>
       </div>
       <div className="hero-photo" aria-hidden="true">
-        <img src="/images/hero-showcase.jpg" alt="" />
+        <img src="/images/hero-showcase.jpg" alt="" width={1280} height={720} />
         <div className="hero-photo-mask" />
       </div>
     </section>

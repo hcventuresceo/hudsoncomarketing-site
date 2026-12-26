@@ -17,10 +17,10 @@ export function Footer({ onBookCall }: FooterProps) {
               <span>Growth Systems</span>
             </span>
           </a>
-          <p className="section-copy" style={{ marginTop: 14 }}>
+          <p className="section-copy footer-blurb">
             Growth systems and branded materials for local service businesses.
           </p>
-          <p className="section-copy" style={{ marginTop: 10 }}>
+          <p className="section-copy footer-legal">
             {CONTACT.legalName}
           </p>
         </div>
@@ -55,7 +55,7 @@ export function Footer({ onBookCall }: FooterProps) {
           <button type="button" onClick={onBookCall}>Book a Call</button>
         </div>
       </div>
-      <div className="container" style={{ marginTop: 28, color: '#8d887e', fontSize: 14 }}>
+      <div className="container footer-copy">
         © {new Date().getFullYear()} {CONTACT.legalName}. All rights reserved.
       </div>
     </footer>

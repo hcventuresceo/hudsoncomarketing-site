@@ -14,7 +14,10 @@ export function GoldCTA() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Book a Call Now →
+          Book a Call Now
+          <span className="btn-arrow" aria-hidden="true">
+            →
+          </span>
         </a>
       </div>
     </section>

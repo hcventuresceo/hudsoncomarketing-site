@@ -40,8 +40,10 @@ function HomePage({ onBookCall }: { onBookCall: () => void }) {
       <Footer onBookCall={onBookCall} />
       <div className="mobile-quote-bar">
         <button className="btn btn-gold btn-block" type="button" onClick={() => setQuoteOpen(true)}>
-          View Kit Quote · {formatMoney(totals.oneTime)}
-          {totals.monthly > 0 ? ` + ${formatMoney(totals.monthly)}/mo` : ''}
+          <span className="tabular-nums">
+            View Kit Quote · {formatMoney(totals.oneTime)}
+            {totals.monthly > 0 ? ` + ${formatMoney(totals.monthly)}/mo` : ''}
+          </span>
         </button>
       </div>
       <QuoteDrawer />

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu, ShoppingBag, X } from 'lucide-react';
 import { useKit } from '../context/KitContext';
 import { kitTotals, scrollToId } from '../lib/kit';
@@ -19,7 +19,15 @@ interface HeaderProps {
 export function Header({ onBookCall }: HeaderProps) {
   const { kit, setQuoteOpen } = useKit();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const totals = kitTotals(kit);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const go = (id: string) => {
     setOpen(false);
@@ -27,9 +35,17 @@ export function Header({ onBookCall }: HeaderProps) {
   };
 
   return (
-    <header className="site-header">
+    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container header-inner">
-        <a className="brand" href="#top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+        <a
+          className="brand"
+          href="#top"
+          onClick={(event) => {
+            event.preventDefault();
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+          }}
+        >
           <img src="/logo.png" alt="Hudson & Co. crest" width={42} height={42} />
           <span className="brand-copy">
             <strong>HUDSON &amp; CO.</strong>

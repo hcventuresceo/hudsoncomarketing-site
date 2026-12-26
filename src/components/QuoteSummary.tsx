@@ -21,7 +21,7 @@ export function QuoteSummary() {
   return (
     <aside className="quote-panel" aria-live="polite">
       <p className="kicker">Kit quote</p>
-      <h3 style={{ margin: '8px 0 14px' }}>Your selected kit</h3>
+      <h3 className="quote-title">Your selected kit</h3>
       <div className="quote-lines">
         <div className="quote-line">
           <div>
@@ -44,7 +44,7 @@ export function QuoteSummary() {
               <button type="button" aria-label={`Decrease ${line.product.name}`} onClick={() => setQuantity(line.product.id, line.quantity - 1)}>
                 −
               </button>
-              <span>{line.quantity}</span>
+              <span className="qty-value">{line.quantity}</span>
               <button type="button" aria-label={`Increase ${line.product.name}`} onClick={() => setQuantity(line.product.id, line.quantity + 1)}>
                 +
               </button>
@@ -57,7 +57,7 @@ export function QuoteSummary() {
         <div>Monthly total: {formatMoney(totals.monthly)}</div>
         <p className="section-copy">Starting prices only. Final proofs are confirmed before production.</p>
       </div>
-      <div style={{ display: 'grid', gap: 8 }}>
+      <div className="quote-actions">
         <button className="btn btn-gold btn-block" type="button" onClick={copyQuote}>
           {copied ? 'Quote copied' : 'Copy quote'}
         </button>

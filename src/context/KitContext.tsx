@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import type { Industry, PackageId, ProductId } from '../data/catalog';
+import { ACCENT_COLORS, type Industry, type PackageId, type ProductId } from '../data/catalog';
 import {
   initialKitState,
   sanitizeBusinessName,
@@ -29,7 +29,7 @@ interface KitContextValue {
   selectPackage: (id: PackageId) => void;
   addProduct: (id: ProductId) => void;
   setQuantity: (id: ProductId, quantity: number) => void;
-  uploadLogo: (file: File | null) => void;
+  uploadLogo: (file: File | null) => Promise<void>;
   clearLogo: () => void;
 }
 
@@ -63,6 +63,8 @@ export function KitProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const setAccentColor = useCallback((value: string) => {
+    const allowed = ACCENT_COLORS.some((color) => color.value === value);
+    if (!allowed) return;
     setKit((prev) => ({ ...prev, accentColor: value }));
   }, []);
 
@@ -96,9 +98,9 @@ export function KitProvider({ children }: { children: ReactNode }) {
   }, [revokeLogo]);
 
   const uploadLogo = useCallback(
-    (file: File | null) => {
+    async (file: File | null) => {
       if (!file) return;
-      const error = validateLogoFile(file);
+      const error = await validateLogoFile(file);
       if (error) {
         setLogoError(error);
         return;

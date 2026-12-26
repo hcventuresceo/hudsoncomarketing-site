@@ -106,24 +106,62 @@ export function sanitizeBusinessName(value: string): string {
   return value.replace(/[<>]/g, '').slice(0, 48);
 }
 
+const BLOCKED_URL_SCHEMES = /^(javascript|data|vbscript|file|blob):/i;
+
 export function normalizeWebsite(value: string): string {
   const trimmed = value.trim();
   if (!trimmed) return '';
+  if (BLOCKED_URL_SCHEMES.test(trimmed)) return '';
   try {
-    const url = new URL(trimmed.startsWith('http') ? trimmed : `https://${trimmed}`);
+    const candidate = /^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(trimmed) ? trimmed : `https://${trimmed}`;
+    const url = new URL(candidate);
     if (url.protocol !== 'http:' && url.protocol !== 'https:') return '';
+    if (!url.hostname) return '';
     return url.toString();
   } catch {
     return '';
   }
 }
 
-export function validateLogoFile(file: File): string | null {
+export function websiteError(value: string): string | null {
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  return normalizeWebsite(trimmed) ? null : 'Enter a valid http or https website URL.';
+}
+
+function matchesLogoSignature(bytes: Uint8Array, mime: string): boolean {
+  if (mime === 'image/png') {
+    return bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
+  }
+  if (mime === 'image/jpeg') {
+    return bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  }
+  if (mime === 'image/webp') {
+    return (
+      bytes.length >= 12 &&
+      bytes[0] === 0x52 &&
+      bytes[1] === 0x49 &&
+      bytes[2] === 0x46 &&
+      bytes[3] === 0x46 &&
+      bytes[8] === 0x57 &&
+      bytes[9] === 0x45 &&
+      bytes[10] === 0x42 &&
+      bytes[11] === 0x50
+    );
+  }
+  return false;
+}
+
+export async function validateLogoFile(file: File): Promise<string | null> {
   if (!ALLOWED_LOGO_TYPES.includes(file.type as (typeof ALLOWED_LOGO_TYPES)[number])) {
     return 'Please upload a PNG, JPG, or WebP logo.';
   }
   if (file.size > MAX_LOGO_BYTES) {
     return 'Logo must be 2 MB or smaller.';
+  }
+  const header = new Uint8Array(await file.slice(0, 16).arrayBuffer());
+  if (!matchesLogoSignature(header, file.type)) {
+    return 'That file does not look like a valid PNG, JPG, or WebP image.';
   }
   return null;
 }

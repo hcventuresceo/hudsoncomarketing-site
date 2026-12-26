@@ -1,19 +1,22 @@
 import { TRUST_POINTS } from '../data/catalog';
+import { Reveal } from './Reveal';
 
 export function TrustBar() {
   return (
     <section className="section section-elev" aria-label="Why businesses work with us">
       <div className="container">
-        <div className="trust-strip" style={{ marginTop: 0 }}>
-          {TRUST_POINTS.map((item) => (
-            <div className="trust-chip" key={item.title}>
-              <div>
-                <strong style={{ display: 'block', color: 'white' }}>{item.title}</strong>
-                <span>{item.body}</span>
+        <Reveal>
+          <div className="trust-strip trust-strip-flush">
+            {TRUST_POINTS.map((item) => (
+              <div className="trust-chip" key={item.title}>
+                <div>
+                  <strong className="trust-title">{item.title}</strong>
+                  <span>{item.body}</span>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

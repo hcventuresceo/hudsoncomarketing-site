@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CONTACT } from '../data/catalog';
+import { websiteError } from '../lib/kit';
 import { trackCalendlyLoad, trackFormSubmission } from '../utils/analytics';
 
 interface BookingPageProps {
@@ -26,8 +27,11 @@ export function BookingPage({ onBack }: BookingPageProps) {
     }
   }, [step]);
 
+  const bookingUrlError = websiteError(formData.website);
+
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
+    if (bookingUrlError) return;
     trackFormSubmission('Booking Form');
     setStep('calendly');
   };
@@ -121,7 +125,10 @@ export function BookingPage({ onBack }: BookingPageProps) {
               value={formData.website}
               onChange={(event) => setFormData((prev) => ({ ...prev, website: event.target.value }))}
               inputMode="url"
+              autoComplete="url"
+              aria-invalid={Boolean(bookingUrlError)}
             />
+            {bookingUrlError && <p className="logo-error">{bookingUrlError}</p>}
           </div>
           <div className="field">
             <label htmlFor="help-with">What do you want help with? *</label>

@@ -13,6 +13,7 @@ import {
 import { useKit } from '../context/KitContext';
 import { scrollToId } from '../lib/kit';
 import type { Industry } from '../data/catalog';
+import { Reveal } from './Reveal';
 
 const INDUSTRY_ICONS: { name: Industry; icon: typeof HardHat }[] = [
   { name: 'Contractors', icon: HardHat },
@@ -36,22 +37,24 @@ export function Industries() {
         <h2 className="section-title center-title">
           Built for <span className="gold-text">your industry.</span>
         </h2>
-        <div className="industry-row">
-          {INDUSTRY_ICONS.map(({ name, icon: Icon }) => (
-            <button
-              key={name}
-              className="industry-chip"
-              type="button"
-              onClick={() => {
-                setIndustry(name);
-                scrollToId('brand-builder');
-              }}
-            >
-              <Icon size={22} />
-              <span>{name}</span>
-            </button>
-          ))}
-        </div>
+        <Reveal>
+          <div className="industry-row">
+            {INDUSTRY_ICONS.map(({ name, icon: Icon }) => (
+              <button
+                key={name}
+                className="industry-chip"
+                type="button"
+                onClick={() => {
+                  setIndustry(name);
+                  scrollToId('brand-builder');
+                }}
+              >
+                <Icon size={22} />
+                <span>{name}</span>
+              </button>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
