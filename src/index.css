@@ -757,6 +757,30 @@ a {
   background: #101012;
 }
 
+.logo-drop input[type="file"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: #0d0d0f;
+  color: #efece4;
+  font: inherit;
+}
+
+.logo-drop input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 8px;
+  background: transparent;
+  color: #d4af37;
+  font-family: var(--font-display);
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .logo-error {
   color: #f0b4b4;
   font-size: 0.9rem;
@@ -1578,19 +1602,20 @@ a {
 
 .price-ribbon {
   position: absolute;
-  top: 18px;
-  right: -34px;
-  width: 140px;
+  top: 22px;
+  right: -28px;
+  width: 168px;
   transform: rotate(45deg);
   background: #d4af37;
   color: #111113;
   text-align: center;
   font-family: var(--font-display);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  padding: 6px 0;
+  padding: 5px 0;
+  white-space: nowrap;
 }
 
 .price-amount small {
@@ -2016,9 +2041,11 @@ a {
   }
 
   .price-ribbon {
-    top: 14px;
-    right: -40px;
-    width: 128px;
+    top: 20px;
+    right: -30px;
+    width: 164px;
+    font-size: 8.5px;
+    letter-spacing: 0.01em;
   }
 
   .hero-photo-mask {
