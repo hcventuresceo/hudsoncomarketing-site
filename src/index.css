@@ -488,9 +488,9 @@ a { color: inherit; }
 
 .path-card,
 .path-card-brand {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
   height: 100%;
   padding: 24px;
   min-height: 0;
@@ -498,13 +498,15 @@ a { color: inherit; }
   color: #ffffff;
   border: 1px solid var(--line-on-black);
   border-radius: 12px;
+  box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+  transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
 }
 
 .path-copy {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .path-copy .btn { margin-top: auto; align-self: flex-start; }
@@ -512,18 +514,13 @@ a { color: inherit; }
 .path-card h3 {
   font-size: 24px;
   color: #ffffff;
-  margin-bottom: 8px;
-}
-
-.path-copy p {
-  color: var(--muted-on-black);
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .path-list {
   display: grid;
-  gap: 8px;
-  margin: 0 0 8px;
+  gap: 12px;
+  margin: 0 0 24px;
   padding: 0;
   list-style: none;
 }
@@ -538,18 +535,53 @@ a { color: inherit; }
 
 .path-visual {
   width: 100%;
-  height: 300px;
+  height: 400px;
   display: grid;
   place-items: center;
-  overflow: hidden;
+  overflow: visible;
   background: transparent;
 }
 
+.path-visual figure {
+  position: relative;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+}
+
+.path-visual figure::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 62%;
+  height: 36px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.98) 0%, rgba(0, 0, 0, 0.5) 44%, transparent 74%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.path-visual-truck { height: 180px; }
+
+.path-visual-truck img { max-height: 160px; }
+
+.path-visual-truck figure { width: 100%; }
+
+.path-visual-truck figure::after {
+  width: 84%;
+  height: 32px;
+  bottom: 2px;
+}
+
 .path-visual img {
+  position: relative;
+  z-index: 1;
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 300px;
+  max-height: 400px;
   min-width: 0;
   min-height: 0;
   object-fit: contain;
@@ -557,6 +589,18 @@ a { color: inherit; }
 }
 
 .path-visual-truck img { width: 100%; }
+
+.path-card:has(:focus-visible) {
+  border-color: #d4af37;
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.55), 0 0 32px rgba(212, 175, 55, 0.34);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .path-card:hover {
+    border-color: #d4af37;
+    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.55), 0 0 32px rgba(212, 175, 55, 0.34);
+  }
+}
 
 .price-card {
   position: relative;
@@ -1652,14 +1696,15 @@ a { color: inherit; }
   .path-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .path-card,
   .path-card-brand {
-    grid-template-columns: minmax(0, 1.15fr) minmax(150px, 0.85fr);
-    align-items: center;
-    padding: 32px;
+    gap: 28px;
+    padding: 40px;
   }
   .path-card h3 { font-size: 28px; }
-  .path-visual { height: 280px; }
-  .path-visual img { max-height: 280px; }
-  .path-list { grid-template-columns: 1fr; }
+  .path-visual,
+  .path-visual-truck { height: 340px; }
+  .path-visual img,
+  .path-visual-truck img { max-height: 340px; }
+  .path-visual-truck img { width: 100%; max-height: 340px; }
 
   .pricing-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

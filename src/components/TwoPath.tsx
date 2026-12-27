@@ -28,7 +28,6 @@ export function TwoPath() {
           <article className="path-card">
             <div className="path-copy">
               <h3>I need more customers.</h3>
-              <p>Done-for-you marketing systems that get you found and keep your phone ringing.</p>
               <ul className="path-list">
                 {CUSTOMER_POINTS.map((item) => (
                   <li key={item}>
@@ -45,19 +44,20 @@ export function TwoPath() {
               </Link>
             </div>
             <div className="path-visual path-visual-phone">
-              <img
-                src="/images/path-leads-phone.jpg"
-                alt="Smartphone showing a leads dashboard preview"
-                width={864}
-                height={1152}
-              />
+              <figure>
+                <img
+                  src="/images/path-leads-phone.jpg"
+                  alt="Smartphone showing a leads dashboard preview"
+                  width={864}
+                  height={1152}
+                />
+              </figure>
             </div>
           </article>
 
           <article className="path-card path-card-brand">
             <div className="path-copy">
               <h3>I already have customers. I need better branding.</h3>
-              <p>Premium branded materials that make your business look professional everywhere.</p>
               <ul className="path-list">
                 {BRAND_POINTS.map((item) => (
                   <li key={item}>
@@ -74,12 +74,14 @@ export function TwoPath() {
               </Link>
             </div>
             <div className="path-visual path-visual-truck">
-              <img
-                src="/images/path-branding-truck.jpg"
-                alt="Matte black service truck with Hudson and Co. branding"
-                width={1128}
-                height={388}
-              />
+              <figure>
+                <img
+                  src="/images/path-branding-truck.jpg"
+                  alt="Matte black service truck with Hudson and Co. branding"
+                  width={1128}
+                  height={388}
+                />
+              </figure>
             </div>
           </article>
         </div>
