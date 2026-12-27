@@ -12,6 +12,7 @@ import {
 interface RouterValue {
   path: string;
   search: string;
+  hash: string;
   navigate: (to: string) => void;
 }
 
@@ -21,6 +22,7 @@ function readLocation() {
   return {
     path: window.location.pathname.replace(/\/+$/, '') || '/',
     search: window.location.search,
+    hash: window.location.hash,
   };
 }
 
@@ -35,7 +37,11 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const onPop = () => setLocation(readLocation());
     window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
+    window.addEventListener('hashchange', onPop);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      window.removeEventListener('hashchange', onPop);
+    };
   }, []);
 
   const navigate = useCallback((to: string) => {
@@ -46,12 +52,12 @@ export function RouterProvider({ children }: { children: ReactNode }) {
       window.history.pushState({}, '', next);
       setLocation(readLocation());
     }
-    scrollTop();
+    if (!url.hash) scrollTop();
   }, []);
 
   const value = useMemo(
-    () => ({ path: location.path, search: location.search, navigate }),
-    [location.path, location.search, navigate],
+    () => ({ path: location.path, search: location.search, hash: location.hash, navigate }),
+    [location.path, location.search, location.hash, navigate],
   );
 
   return <RouterContext.Provider value={value}>{children}</RouterContext.Provider>;

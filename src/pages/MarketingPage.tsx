@@ -6,6 +6,7 @@ import { Pricing } from '../components/Pricing';
 import { SEO } from '../components/SEO';
 import { GoldCTA } from '../components/GoldCTA';
 import { Faq } from '../components/Faq';
+import { MARKETING_FAQ_IDS } from '../data/faq';
 import { Link } from '../lib/router';
 
 export function MarketingPage() {
@@ -59,7 +60,7 @@ export function MarketingPage() {
       </section>
       <HowItWorks variant="marketing" />
       <Industries />
-      <Faq />
+      <Faq ids={MARKETING_FAQ_IDS} />
       <GoldCTA />
     </>
   );

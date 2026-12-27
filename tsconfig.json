@@ -47,6 +47,7 @@
     "src/components/StructuredData.tsx",
     "src/components/Reveal.tsx",
     "src/components/Faq.tsx",
+    "src/components/FaqAnswer.tsx",
     "api/**/*.ts",
     "vite.config.ts"
   ]

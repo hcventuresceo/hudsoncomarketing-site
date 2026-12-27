@@ -6,6 +6,7 @@ import { HowItWorks } from '../components/HowItWorks';
 import { Industries } from '../components/Industries';
 import { TrustBar } from '../components/TrustBar';
 import { Faq } from '../components/Faq';
+import { HOME_FAQ_IDS } from '../data/faq';
 import { GoldCTA } from '../components/GoldCTA';
 import { SEO } from '../components/SEO';
 import { Link } from '../lib/router';
@@ -36,7 +37,7 @@ export function HomePage() {
       <HowItWorks variant="marketing" />
       <Industries />
       <TrustBar />
-      <Faq />
+      <Faq ids={HOME_FAQ_IDS} />
       <GoldCTA />
     </>
   );

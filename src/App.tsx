@@ -10,6 +10,7 @@ import { MarketingPage } from './pages/MarketingPage';
 import { ShopPage } from './pages/ShopPage';
 import { BrandBuilderPage } from './pages/BrandBuilderPage';
 import { BookPage } from './pages/BookPage';
+import { FaqPage } from './pages/FaqPage';
 import { CheckoutSuccessPage } from './pages/CheckoutSuccessPage';
 import { CheckoutCancelPage } from './pages/CheckoutCancelPage';
 
@@ -26,6 +27,8 @@ function CurrentPage() {
       return <BrandBuilderPage />;
     case '/book':
       return <BookPage />;
+    case '/faq':
+      return <FaqPage />;
     case '/checkout/success':
       return <CheckoutSuccessPage />;
     case '/checkout/cancel':
