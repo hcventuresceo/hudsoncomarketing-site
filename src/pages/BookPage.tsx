@@ -56,13 +56,13 @@ export function BookPage() {
         path="/book"
       />
       <section className="section section-ink page-hero">
-        <div className="container narrow-page">
-          <p className="kicker">Book a Call</p>
+        <div className="container">
           <h1 className="section-title">Tell us about the business, then pick a time.</h1>
           <p className="section-copy">
             Marketing packages start here. Brand assets can still be checked out separately from the Kit Cart.
           </p>
 
+          <div className="book-layout">
           {!submitted ? (
             <form className="booking-card" onSubmit={onSubmit}>
               <div className="field">
@@ -151,6 +151,20 @@ export function BookPage() {
               <iframe className="calendly-frame" src={calendlyUrl} title="Book a call" />
             </div>
           )}
+          <aside className="book-panel">
+            <h2>What happens on the call</h2>
+            <p>We review five primary areas of your business:</p>
+            <ul>
+              <li>Your services and target customers.</li>
+              <li>Your existing website and digital presence.</li>
+              <li>Your local visibility and online reputation.</li>
+              <li>Your current branding and marketing materials.</li>
+              <li>Your customer acquisition process.</li>
+            </ul>
+            <p>From there, we identify what is missing, what can be improved, and which systems should be implemented first.</p>
+            <p>Your implementation timeline is established during onboarding based on the scope of work, account access, and required approvals.</p>
+          </aside>
+          </div>
         </div>
       </section>
       <Faq ids={MARKETING_FAQ_IDS} />

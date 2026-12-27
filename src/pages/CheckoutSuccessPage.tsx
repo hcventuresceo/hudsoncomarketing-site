@@ -19,7 +19,6 @@ export function CheckoutSuccessPage() {
       />
       <section className="section section-ink page-hero">
         <div className="container narrow-page">
-          <p className="kicker">Checkout</p>
           <h1 className="section-title">Order received.</h1>
           <p className="section-copy">
             The Kit Cart is cleared. Next, Hudson & Co. reviews the proof details and confirms production before anything is printed or shipped.

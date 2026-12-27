@@ -73,7 +73,7 @@ export function FaqPage() {
       />
       <section className="section section-ink page-hero">
         <div className="container faq-page-hero">
-          <p className="kicker">FAQ</p>
+          <p className="kicker">FAQs</p>
           <h1 className="section-title">Answers before the strategy call.</h1>
           <p className="section-copy">
             Search the questions local service businesses ask about pricing, ownership, launch, and branded materials.
@@ -114,13 +114,6 @@ export function FaqPage() {
                 </button>
               ))}
             </div>
-            <nav className="faq-jump" aria-label="Jump to a category">
-              {FAQ_CATEGORIES.map((entry) => (
-                <a key={entry.id} href={`#${entry.id}`}>
-                  {entry.title}
-                </a>
-              ))}
-            </nav>
           </div>
 
           {visible.length === 0 ? (

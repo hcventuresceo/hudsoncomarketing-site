@@ -1,5 +1,4 @@
 import { HOW_IT_WORKS, MARKETING_STEPS } from '../data/catalog';
-import { Reveal } from './Reveal';
 
 export function HowItWorks({ variant = 'brand' }: { variant?: 'brand' | 'marketing' }) {
   const steps = variant === 'marketing' ? MARKETING_STEPS : HOW_IT_WORKS;
@@ -11,21 +10,19 @@ export function HowItWorks({ variant = 'brand' }: { variant?: 'brand' | 'marketi
   return (
     <section className="section section-charcoal" id="how-it-works">
       <div className="container">
-        <h2 className="section-title center-title light-title">
-          How It <span className="gold-text">Works</span>
-        </h2>
-        <p className="section-copy center-copy">{intro}</p>
-        <div className={`steps-elite ${variant === 'marketing' ? 'steps-elite-five' : ''}`}>
-          {steps.map((item, index) => (
-            <Reveal key={item.step} delay={index * 40}>
-              <article className="step-elite">
-                <span className="step-elite-num">{item.step}</span>
+        <h2 className="section-title">How It Works</h2>
+        <p className="section-copy">{intro}</p>
+        <ol className={`process-flow ${variant === 'marketing' ? 'process-flow-five' : ''}`}>
+          {steps.map((item) => (
+            <li className="process-step" key={item.step}>
+              <span className="process-num">{item.step}</span>
+              <div>
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
-              </article>
-            </Reveal>
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

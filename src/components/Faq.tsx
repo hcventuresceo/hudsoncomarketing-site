@@ -16,15 +16,7 @@ export function Faq({
   return (
     <section className="section section-charcoal" id="faq">
       <div className="container faq-shell">
-        <h2 className="section-title center-title light-title">
-          {title.includes('ask first') ? (
-            <>
-              Questions contractors <span className="gold-text">ask first</span>
-            </>
-          ) : (
-            title
-          )}
-        </h2>
+        <h2 className="section-title">{title}</h2>
         <div className="faq-accordion">
           {items.map((item) => {
             const expanded = open === item.id;

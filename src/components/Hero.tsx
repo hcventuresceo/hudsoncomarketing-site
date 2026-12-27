@@ -20,7 +20,6 @@ export function Hero() {
             More Jobs.
             <span>Less Guesswork.</span>
           </h1>
-          <span className="hero-rule" aria-hidden="true" />
           <p className="hero-lead">
             Everything your business needs to get found, build trust, and win more work.
           </p>
@@ -43,15 +42,14 @@ export function Hero() {
               Shop Products
             </Link>
           </div>
-          <div className="hero-trust">
-            {HERO_TRUST.map((item) => (
-              <div className="hero-trust-item" key={item.title}>
-                <Check size={14} />
-                <span>{item.title}</span>
-              </div>
-            ))}
-          </div>
         </div>
+      </div>
+      <div className="container hero-trust">
+        {HERO_TRUST.map((item) => (
+          <div className="hero-trust-item" key={item.title}>
+            <span>{item.title}</span>
+          </div>
+        ))}
       </div>
       <div className="hero-photo" aria-hidden="true">
         <img src="/images/hero-showcase.jpg" alt="" width={1280} height={720} />

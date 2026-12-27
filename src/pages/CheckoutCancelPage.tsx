@@ -14,7 +14,6 @@ export function CheckoutCancelPage() {
       />
       <section className="section section-ink page-hero">
         <div className="container narrow-page">
-          <p className="kicker">Checkout</p>
           <h1 className="section-title">Checkout canceled.</h1>
           <p className="section-copy">Your Kit Cart items are still saved. You can return to the shop or reopen the cart.</p>
           <div className="hero-ctas">

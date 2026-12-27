@@ -1,6 +1,5 @@
 import { Check } from 'lucide-react';
 import { Link } from '../lib/router';
-import { Reveal } from './Reveal';
 
 const CUSTOMER_POINTS = [
   'Websites that convert',
@@ -24,75 +23,65 @@ export function TwoPath() {
   return (
     <section className="section section-obsidian" id="solutions">
       <div className="container">
-        <h2 className="section-title center-title light-title">
-          Two ways we help your business <span className="gold-text">grow.</span>
-        </h2>
+        <h2 className="section-title">Two ways we help your business grow.</h2>
         <div className="path-grid">
-          <Reveal>
-            <article className="path-card">
-              <div className="path-copy">
-                <h3>
-                  I need <span>more customers.</span>
-                </h3>
-                <p>Done-for-you marketing systems that get you found and keep your phone ringing.</p>
-                <ul className="path-list">
-                  {CUSTOMER_POINTS.map((item) => (
-                    <li key={item}>
-                      <Check size={16} color="#D4AF37" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link className="btn btn-gold" to="/marketing">
-                  Explore Marketing Solutions
-                  <span className="btn-arrow" aria-hidden="true">
-                    →
-                  </span>
-                </Link>
-              </div>
-              <div className="path-visual path-visual-phone">
-                <img
-                  src="/images/path-leads-phone.jpg"
-                  alt="Smartphone showing a leads dashboard preview"
-                  width={864}
-                  height={1152}
-                />
-              </div>
-            </article>
-          </Reveal>
+          <article className="path-card">
+            <div className="path-copy">
+              <h3>I need more customers.</h3>
+              <p>Done-for-you marketing systems that get you found and keep your phone ringing.</p>
+              <ul className="path-list">
+                {CUSTOMER_POINTS.map((item) => (
+                  <li key={item}>
+                    <Check size={16} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link className="btn btn-gold" to="/marketing">
+                Explore Marketing Solutions
+                <span className="btn-arrow" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            </div>
+            <div className="path-visual path-visual-phone">
+              <img
+                src="/images/path-leads-phone.jpg"
+                alt="Smartphone showing a leads dashboard preview"
+                width={864}
+                height={1152}
+              />
+            </div>
+          </article>
 
-          <Reveal delay={70}>
-            <article className="path-card path-card-brand">
-              <div className="path-copy">
-                <h3>
-                  I already have customers. I need <span>better branding.</span>
-                </h3>
-                <p>Premium branded materials that make your business look professional everywhere.</p>
-                <ul className="path-list">
-                  {BRAND_POINTS.map((item) => (
-                    <li key={item}>
-                      <Check size={16} color="#D4AF37" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link className="btn btn-gold" to="/shop">
-                  Shop Brand Assets
-                  <span className="btn-arrow" aria-hidden="true">
-                    →
-                  </span>
-                </Link>
-              </div>
-              <div className="path-visual path-visual-truck">
-                <img
-                  src="/images/path-branding-truck.jpg"
-                  alt="Matte black service truck with Hudson and Co. branding"
-                  width={1128}
-                  height={388}
-                />
-              </div>
-            </article>
-          </Reveal>
+          <article className="path-card path-card-brand">
+            <div className="path-copy">
+              <h3>I already have customers. I need better branding.</h3>
+              <p>Premium branded materials that make your business look professional everywhere.</p>
+              <ul className="path-list">
+                {BRAND_POINTS.map((item) => (
+                  <li key={item}>
+                    <Check size={16} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link className="btn btn-gold" to="/shop">
+                Shop Brand Assets
+                <span className="btn-arrow" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            </div>
+            <div className="path-visual path-visual-truck">
+              <img
+                src="/images/path-branding-truck.jpg"
+                alt="Matte black service truck with Hudson and Co. branding"
+                width={1128}
+                height={388}
+              />
+            </div>
+          </article>
         </div>
       </div>
     </section>

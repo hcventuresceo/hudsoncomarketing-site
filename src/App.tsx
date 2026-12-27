@@ -43,20 +43,22 @@ function AppShell() {
   const count = cartItemCount(kit);
 
   return (
-    <div className="site-shell">
+    <div className={`site-shell ${count > 0 ? 'has-cart' : ''}`}>
       <StructuredData />
       <Header />
       <main>
         <CurrentPage />
       </main>
       <Footer />
-      <div className="mobile-quote-bar">
-        <button className="btn btn-gold btn-block" type="button" onClick={() => setQuoteOpen(true)}>
-          <span className="tabular-nums">
-            View Kit Cart · {count} · {formatMoney(cartSubtotal(kit))}
-          </span>
-        </button>
-      </div>
+      {count > 0 && (
+        <div className="mobile-quote-bar">
+          <button className="btn btn-gold btn-block" type="button" onClick={() => setQuoteOpen(true)}>
+            <span className="tabular-nums">
+              View Kit Cart · {count} · {formatMoney(cartSubtotal(kit))}
+            </span>
+          </button>
+        </div>
+      )}
       <QuoteDrawer />
     </div>
   );

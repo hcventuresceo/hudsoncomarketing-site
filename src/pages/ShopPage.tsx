@@ -16,7 +16,6 @@ export function ShopPage() {
       />
       <section className="section section-ink page-hero">
         <div className="container">
-          <p className="kicker">Brand Assets</p>
           <h1 className="section-title">Physical materials, ready for the truck and the job site.</h1>
           <p className="section-copy">
             Add pieces to the Kit Cart, then preview them in the Brand Builder before checkout.
@@ -26,7 +25,7 @@ export function ShopPage() {
           </Link>
         </div>
       </section>
-      <Products showFilters />
+      <Products showFilters hideIntro />
       <HowItWorks variant="brand" />
       <Faq ids={BRAND_FAQ_IDS} title="Brand asset questions" />
       <GoldCTA />
