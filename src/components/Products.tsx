@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { PRODUCTS, type ProductId } from '../data/catalog';
+import { PRODUCTS, type BrandProduct, type ProductId } from '../data/catalog';
 import { useKit } from '../context/KitContext';
 import { formatMoney } from '../lib/kit';
 import { Link } from '../lib/router';
@@ -12,6 +12,21 @@ const FILTERS = [
   { id: 'vehicle', label: 'Vehicle' },
   { id: 'kits', label: 'Kits' },
 ] as const;
+
+const FEATURED_PRODUCT_IDS: ProductId[] = [
+  'business-cards',
+  'proposal-folders',
+  'review-stands',
+  'truck-decals',
+];
+
+const FEATURED_PRODUCTS: BrandProduct[] = FEATURED_PRODUCT_IDS.map((id) => {
+  const product = PRODUCTS.find((item) => item.id === id);
+  if (!product) {
+    throw new Error(`Missing featured product: ${id}`);
+  }
+  return product;
+});
 
 const CATEGORY: Record<ProductId, (typeof FILTERS)[number]['id']> = {
   'business-cards': 'cards',
@@ -37,7 +52,7 @@ export function Products({
   const [filter, setFilter] = useState<(typeof FILTERS)[number]['id']>('all');
 
   const visible = useMemo(() => {
-    const list = featuredOnly ? PRODUCTS.slice(0, 4) : PRODUCTS;
+    const list = featuredOnly ? FEATURED_PRODUCTS : PRODUCTS;
     if (!showFilters || filter === 'all') return list;
     return list.filter((product) => CATEGORY[product.id] === filter);
   }, [featuredOnly, filter, showFilters]);
