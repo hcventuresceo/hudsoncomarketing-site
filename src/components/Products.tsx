@@ -90,14 +90,19 @@ export function Products({
             );
           })}
         </div>
-        <div className="center-actions">
+        <div className={`center-actions ${featuredOnly ? 'brand-strip-actions' : ''}`}>
           {featuredOnly ? (
-            <Link className="btn btn-outline-gold" to="/shop">
-              Explore All Brand Assets
-              <span className="btn-arrow" aria-hidden="true">
-                →
-              </span>
-            </Link>
+            <>
+              <Link className="btn btn-outline-gold" to="/shop">
+                Explore All Brand Assets
+                <span className="btn-arrow" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+              <Link className="btn btn-ghost" to="/brand-builder">
+                Launch Brand Builder
+              </Link>
+            </>
           ) : (
             <Link className="btn btn-outline-gold" to="/brand-builder">
               Open Brand Builder

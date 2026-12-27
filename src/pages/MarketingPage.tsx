@@ -7,9 +7,24 @@ import { SEO } from '../components/SEO';
 import { GoldCTA } from '../components/GoldCTA';
 import { Faq } from '../components/Faq';
 import { MARKETING_FAQ_IDS } from '../data/faq';
-import { Link } from '../lib/router';
+import { Link, useRouter } from '../lib/router';
+import { useEffect } from 'react';
 
 export function MarketingPage() {
+  const { hash } = useRouter();
+
+  useEffect(() => {
+    const id = hash.replace(/^#/, '');
+    if (!id) return;
+    const frame = window.requestAnimationFrame(() => {
+      const target = document.getElementById(id);
+      if (!target) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [hash]);
+
   return (
     <>
       <SEO

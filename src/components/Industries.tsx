@@ -1,14 +1,15 @@
 import { TRADE_CARDS } from '../data/catalog';
 import { useKit } from '../context/KitContext';
-import { useRouter } from '../lib/router';
+import { Link, useRouter } from '../lib/router';
 import { Reveal } from './Reveal';
 
-export function Industries() {
+export function Industries({ compact = false }: { compact?: boolean }) {
   const { setIndustry } = useKit();
   const { navigate } = useRouter();
+  const cards = compact ? TRADE_CARDS.slice(0, 5) : TRADE_CARDS;
 
   return (
-    <section className="section section-obsidian industries-section" id="industries">
+    <section className={`section section-obsidian industries-section ${compact ? 'industries-compact' : ''}`} id="industries">
       <div className="container">
         <h2 className="section-title center-title light-title">
           Built for <span className="gold-text">your industry.</span>
@@ -17,8 +18,8 @@ export function Industries() {
           Pick the trade that matches the work. The Brand Builder opens with that industry already selected.
         </p>
         <Reveal>
-          <div className="trade-grid">
-            {TRADE_CARDS.map((trade) => (
+          <div className={`trade-grid ${compact ? 'trade-grid-compact' : ''}`}>
+            {cards.map((trade) => (
               <button
                 key={trade.name}
                 className="trade-card"
@@ -44,6 +45,11 @@ export function Industries() {
             ))}
           </div>
         </Reveal>
+        {compact && (
+          <p className="industries-more">
+            <Link to="/marketing#industries">See every industry</Link>
+          </p>
+        )}
       </div>
     </section>
   );

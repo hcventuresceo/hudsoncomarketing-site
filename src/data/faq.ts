@@ -4,9 +4,11 @@ export type FaqCategoryId =
   | 'how-the-system-works'
   | 'brand-assets-fulfillment';
 
+export type FaqListItem = string | { label: string; text: string };
+
 export type FaqBlock =
   | { type: 'paragraph'; text: string }
-  | { type: 'list'; items: readonly string[] };
+  | { type: 'list'; items: readonly FaqListItem[] };
 
 export interface FaqCategory {
   id: FaqCategoryId;
@@ -37,9 +39,18 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
       {
         type: 'list',
         items: [
-          '$247: Website, Google Business Profile, and an essential reputation-building asset.',
-          '$497: Expanded marketing support, ongoing management, and selected branded business assets.',
-          '$997 — Booked Job Foundation: Comprehensive marketing setup, management, and a complimentary branded welcome kit.',
+          {
+            label: '$247 — Foundation',
+            text: 'Website, Google Business Profile, and an essential reputation-building asset.',
+          },
+          {
+            label: '$497 — Growth',
+            text: 'Expanded marketing support, ongoing management, and selected branded business assets.',
+          },
+          {
+            label: '$997 — Booked Job Foundation',
+            text: 'Comprehensive marketing setup, management, and a complimentary branded welcome kit.',
+          },
         ],
       },
       {
@@ -433,9 +444,13 @@ export function getFaqItem(id: string): FaqItem | undefined {
   return FAQ_ITEMS.find((item) => item.id === id);
 }
 
+export function faqListItemText(item: FaqListItem): string {
+  return typeof item === 'string' ? item : `${item.label}: ${item.text}`;
+}
+
 export function faqAnswerText(item: FaqItem): string {
   return item.answer
-    .map((block) => (block.type === 'paragraph' ? block.text : block.items.join(' ')))
+    .map((block) => (block.type === 'paragraph' ? block.text : block.items.map(faqListItemText).join(' ')))
     .join(' ');
 }
 

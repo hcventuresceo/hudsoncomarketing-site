@@ -43,7 +43,7 @@ export function Pricing({ compact = false }: { compact?: boolean }) {
                     <small>{item.cadence === 'monthly' ? ' /MONTH' : ' ONE-TIME'}</small>
                   </div>
                   <ul className="feature-list">
-                    {item.features.map((feature) => (
+                    {(compact ? item.features.slice(0, 3) : item.features).map((feature) => (
                       <li key={feature}>
                         <Check size={16} color="#D4AF37" />
                         <span>{feature}</span>
@@ -59,6 +59,11 @@ export function Pricing({ compact = false }: { compact?: boolean }) {
           })}
         </div>
         <p className="pricing-note">No long-term contracts. Cancel anytime.</p>
+        {compact && (
+          <p className="pricing-compare">
+            <Link to="/marketing">Compare all packages</Link>
+          </p>
+        )}
       </div>
     </section>
   );

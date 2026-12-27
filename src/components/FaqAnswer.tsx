@@ -1,4 +1,15 @@
-import type { FaqBlock } from '../data/faq';
+import type { FaqBlock, FaqListItem } from '../data/faq';
+
+function ListItem({ item }: { item: FaqListItem }) {
+  if (typeof item === 'string') return <li>{item}</li>;
+  return (
+    <li>
+      <strong className="faq-price-label">{item.label}</strong>
+      {': '}
+      {item.text}
+    </li>
+  );
+}
 
 export function FaqAnswer({ blocks }: { blocks: readonly FaqBlock[] }) {
   return (
@@ -9,7 +20,7 @@ export function FaqAnswer({ blocks }: { blocks: readonly FaqBlock[] }) {
         ) : (
           <ul key={`ul-${index}`}>
             {block.items.map((item) => (
-              <li key={item}>{item}</li>
+              <ListItem key={typeof item === 'string' ? item : item.label} item={item} />
             ))}
           </ul>
         ),

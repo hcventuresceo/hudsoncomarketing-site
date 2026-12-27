@@ -150,29 +150,20 @@ export function FaqPage() {
                       const expanded = openId === item.id;
                       return (
                         <article className={`faq-row ${expanded ? 'is-open' : ''}`} id={item.id} key={item.id}>
-                          <div className="faq-row-head">
-                            <h3>
-                              <button
-                                type="button"
-                                aria-expanded={expanded}
-                                aria-controls={`faq-page-panel-${item.id}`}
-                                id={`faq-page-button-${item.id}`}
-                                onClick={() => setOpenId(expanded ? '' : item.id)}
-                              >
-                                <span>{item.question}</span>
-                                <span className="faq-toggle" aria-hidden="true">
-                                  {expanded ? '−' : '+'}
-                                </span>
-                              </button>
-                            </h3>
+                          <h3>
                             <button
                               type="button"
-                              className="faq-copy"
-                              onClick={() => copyLink(item.id)}
+                              aria-expanded={expanded}
+                              aria-controls={`faq-page-panel-${item.id}`}
+                              id={`faq-page-button-${item.id}`}
+                              onClick={() => setOpenId(expanded ? '' : item.id)}
                             >
-                              {copiedId === item.id ? 'Copied' : 'Copy link'}
+                              <span>{item.question}</span>
+                              <span className="faq-toggle" aria-hidden="true">
+                                {expanded ? '−' : '+'}
+                              </span>
                             </button>
-                          </div>
+                          </h3>
                           <div
                             className="faq-panel"
                             id={`faq-page-panel-${item.id}`}
@@ -181,6 +172,14 @@ export function FaqPage() {
                             aria-hidden={!expanded}
                           >
                             <FaqAnswer blocks={item.answer} />
+                            <button
+                              type="button"
+                              className="faq-copy"
+                              onClick={() => copyLink(item.id)}
+                              tabIndex={expanded ? 0 : -1}
+                            >
+                              {copiedId === item.id ? 'Copied' : 'Copy link'}
+                            </button>
                           </div>
                         </article>
                       );
