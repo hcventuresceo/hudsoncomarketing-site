@@ -9,7 +9,7 @@ const NAV = [
   { to: '/marketing', label: 'Marketing Systems' },
   { to: '/shop', label: 'Brand Assets' },
   { to: '/brand-builder', label: 'Brand Builder' },
-  { to: '/faq', label: 'FAQ' },
+  { to: '/faq', label: 'FAQs' },
 ] as const;
 
 export function Header() {

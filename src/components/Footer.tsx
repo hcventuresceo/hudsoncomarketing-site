@@ -52,7 +52,7 @@ export function Footer() {
           <a href={CONTACT.linkedinDeidre} target="_blank" rel="noopener noreferrer">
             Deidre Hudson
           </a>
-          <Link to="/faq">FAQ</Link>
+          <Link to="/faq">FAQs</Link>
           <Link to="/book">Book a Call</Link>
         </div>
       </div>

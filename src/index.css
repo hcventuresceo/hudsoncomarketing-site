@@ -319,6 +319,11 @@ a {
   color: var(--gold);
 }
 
+.nav-link,
+.footer-grid a[href="/faq"] {
+  text-transform: none;
+}
+
 .header-actions {
   display: flex;
   align-items: center;
