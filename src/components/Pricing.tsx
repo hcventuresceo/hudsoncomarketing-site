@@ -24,16 +24,16 @@ export function Pricing({ compact = false }: { compact?: boolean }) {
             const Icon = ICONS[item.id];
             return (
               <article className={`price-card ${item.popular ? 'popular' : ''}`} key={item.id}>
-                {item.popular && <span className="price-ribbon">Most Popular</span>}
-                <div className="price-head">
+                <div className="price-top">
                   <span className={`price-icon ${item.popular ? 'gold' : ''}`}>
                     <Icon size={18} />
                   </span>
-                  <div>
-                    {!compact && item.shortName !== item.name && <p className="price-kicker">{item.shortName}</p>}
-                    <h3>{item.name}</h3>
-                    <p>{item.blurb}</p>
-                  </div>
+                  {item.popular && <span className="price-ribbon">Most Popular</span>}
+                </div>
+                <div className="price-head">
+                  <p className={`price-kicker ${item.shortName === item.name ? 'is-placeholder' : ''}`}>{item.shortName}</p>
+                  <h3>{item.name}</h3>
+                  <p>{item.blurb}</p>
                 </div>
                 <div className="price-amount">
                   {formatMoney(item.price)}

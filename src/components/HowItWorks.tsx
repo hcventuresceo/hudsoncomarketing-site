@@ -9,9 +9,11 @@ export function HowItWorks({ variant = 'brand' }: { variant?: 'brand' | 'marketi
 
   return (
     <section className="section section-charcoal" id="how-it-works">
-      <div className="container">
-        <h2 className="section-title">How It Works</h2>
-        <p className="section-copy">{intro}</p>
+      <div className="container process-layout">
+        <div className="process-intro">
+          <h2 className="section-title">How It Works</h2>
+          <p className="section-copy">{intro}</p>
+        </div>
         <ol className={`process-flow ${variant === 'marketing' ? 'process-flow-five' : ''}`}>
           {steps.map((item) => (
             <li className="process-step" key={item.step}>
