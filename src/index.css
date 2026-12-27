@@ -2128,3 +2128,77 @@ a { color: inherit; }
 .mock-accent { color: var(--accent); }
 .mock-gap { margin-top: 18px; }
 .mock-gap-sm { margin-top: 4px; }
+
+/* White TwoPath and Pricing. Remove section-white-theme to return these sections to black. */
+.section-white-theme {
+  background: #ffffff;
+  color: #09090b;
+}
+
+.section-white-theme .section-title { color: #09090b; }
+
+.section-white-theme .section-copy,
+.section-white-theme .pricing-note {
+  color: rgba(9, 9, 11, 0.76);
+}
+
+.section-white-theme .pricing-compare a {
+  color: #09090b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.section-white-theme .price-card {
+  background: #ffffff;
+  color: #09090b;
+  border-color: rgba(9, 9, 11, 0.16);
+}
+
+.section-white-theme .price-card h3,
+.section-white-theme .price-amount,
+.section-white-theme .feature-list li {
+  color: #09090b;
+}
+
+.section-white-theme .price-kicker,
+.section-white-theme .price-head p,
+.section-white-theme .price-amount small {
+  color: rgba(9, 9, 11, 0.76);
+}
+
+.section-white-theme .feature-list svg { color: #09090b; }
+
+.section-white-theme .price-icon {
+  background: #09090b;
+  color: #d4af37;
+}
+
+.section-white-theme .price-card.popular {
+  background: #09090b;
+  color: #ffffff;
+  border-color: #09090b;
+}
+
+.section-white-theme .price-card.popular h3,
+.section-white-theme .price-card.popular .price-amount,
+.section-white-theme .price-card.popular .feature-list li {
+  color: #ffffff;
+}
+
+.section-white-theme .price-card.popular .price-kicker,
+.section-white-theme .price-card.popular .price-head p,
+.section-white-theme .price-card.popular .price-amount small {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.section-white-theme .price-card.popular .feature-list svg { color: #d4af37; }
+
+.section-white-theme .price-card.popular .price-icon.gold {
+  background: #d4af37;
+  color: #09090b;
+}
+
+.section-white-theme .btn:focus-visible,
+.section-white-theme a:focus-visible {
+  outline-color: #09090b;
+}
