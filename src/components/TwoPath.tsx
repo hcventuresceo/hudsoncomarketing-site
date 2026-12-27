@@ -23,7 +23,7 @@ export function TwoPath() {
   return (
     <section className="section section-obsidian section-white-theme" id="solutions">
       <div className="container">
-        <h2 className="section-title">Two ways we help your business grow.</h2>
+        <h2 className="section-title">What's keeping your business from growing?</h2>
         <div className="path-grid">
           <article className="path-card">
             <div className="path-copy">
